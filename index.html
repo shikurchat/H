@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Square & Voice Room App</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: #12121a;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 430px;
+      background: #1a1a27;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      padding-bottom: 70px;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Header */
+    .header {
+      padding: 15px;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header h2 {
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .coin-badge {
+      background: rgba(0, 0, 0, 0.35);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid #ffd700;
+      color: #ffd700;
+      cursor: pointer;
+    }
+
+    /* Pages */
+    .page {
+      display: none;
+      padding: 15px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    /* ===== SQUARE FEED ===== */
+    .post-card {
+      background: #252538;
+      border-radius: 15px;
+      padding: 14px;
+      margin-bottom: 15px;
+    }
+
+    .post-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(45deg, #ff7eb3, #ff758c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .post-img {
+      width: 100%;
+      height: 180px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #3a1c71, #d76d77, #ffaf7b);
+      margin: 10px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+    }
+
+    .post-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 13px;
+      color: #ccc;
+    }
+
+    .btn-small {
+      background: #3d3d5c;
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 15px;
+      cursor: pointer;
+    }
+
+    .btn-small:hover {
+      background: #ff477e;
+    }
+
+    /* ===== VOICE ROOM ===== */
+    .room-banner {
+      background: linear-gradient(135deg, #0f3d3e, #1a5f5f);
+      border-radius: 15px;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #ffd70055;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .seats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    .seat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .seat-circle {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #2c2c42;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      position: relative;
+      border: 2px solid #555;
+    }
+
+    .seat-circle.vip {
+      border: 3px solid #ffd700;
+      box-shadow: 0 0 12px #ffd700aa;
+      background: linear-gradient(135deg, #3b2d10, #1f1a0d);
+    }
+
+    .seat-circle.speaking {
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(0, 255, 170, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(0, 255, 170, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(0, 255, 170, 0); }
+    }
+
+    .vip-tag {
+      position: absolute;
+      bottom: -6px;
+      background: linear-gradient(90deg, #ffb703, #fb8500);
+      color: #000;
+      font-size: 9px;
+      font-weight: bold;
+      padding: 1px 6px;
+      border-radius: 8px;
+    }
+
+    .seat-name {
+      font-size: 11px;
+      color: #ddd;
+    }
+
+    .chat-box {
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 12px;
+      height: 150px;
+      overflow-y: auto;
+      padding: 10px;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+
+    .chat-msg {
+      margin-bottom: 6px;
+      padding: 5px 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+    }
+
+    .chat-msg span {
+      color: #ffd700;
+      font-weight: bold;
+    }
+
+    .room-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .room-controls input {
+      flex: 1;
+      padding: 10px;
+      border-radius: 20px;
+      border: none;
+      background: #2c2c42;
+      color: #fff;
+      outline: none;
+    }
+
+    .btn-gold {
+      background: linear-gradient(90deg, #f7971e, #ffd200);
+      color: #000;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 20px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* ===== WALLET / WITHDRAW ===== */
+    .wallet-card {
+      background: linear-gradient(135deg, #2b1055, #7597de);
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    .wallet-card h1 {
+      font-size: 32px;
+      color: #ffd700;
+      margin: 8px 0;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 5px;
+      color: #ccc;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 11px;
+      border-radius: 10px;
+      border: 1px solid #444;
+      background: #252538;
+      color: #fff;
+      outline: none;
+    }
+
+    .btn-full {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(90deg, #00b09b, #96c93d);
+      color: #000;
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+      margin-top: 5px;
+    }
+
+    .task-item {
+      background: #252538;
+      padding: 12px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 430px;
+      height: 62px;
+      background: #141420;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      border-top: 1px solid #2e2e45;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: #888;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: #ffd700;
+      font-weight: bold;
+    }
+
+    .nav-icon {
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+  <!-- Header -->
+  <div class="header">
+    <h2 id="pageTitle">Square</h2>
+    <div class="coin-badge" onclick="switchPage('wallet')">
+      🪙 <span id="coinCount">1500</span>
+    </div>
+  </div>
+
+  <!-- PAGE 1: SQUARE FEED -->
+  <div id="square" class="page active">
+    <div class="post-card">
+      <div class="post-header">
+        <div class="avatar">ST</div>
+        <div>
+          <strong>Sweet Tyler</strong>
+          <div style="font-size: 11px; color: #aaa;">#MostBeautifulTravelPhotos</div>
+        </div>
+      </div>
+      <p style="font-size: 14px; line-height: 1.4;">
+        በሕይወት መንገድ ላይ ስትጓዝ መንገዱ እየሰፋ ይሄዳል። ዛሬ አዲስ ቦታ ጎበኘሁ! ✨
+      </p>
+      <div class="post-img">🌄</div>
+      <div class="post-actions">
+        <button class="btn-small" onclick="likePost(this)">❤️ 12.3k</button>
+        <span>💬 375 አስተያየቶች</span>
+        <button class="btn-small" onclick="earnCoins(20, 'ስጦታ ስለላክህ 20 ኮይን ተሸለምክ!')">🎁 ስጦታ (+20🪙)</button>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <div class="post-header">
+        <div class="avatar" style="background: linear-gradient(45deg, #4facfe, #00f2fe);">EJ</div>
+        <div>
+          <strong>Ethan Jameson</strong>
+          <div style="font-size: 11px; color: #aaa;">#VoiceRoomParty</div>
+        </div>
+      </div>
+      <p style="font-size: 14px; line-height: 1.4;">
+        ዛሬ ማታ በFallaRoom ልዩ የድምፅ ውይይት እና የኮይን ሽልማት አለን! ኑ ተቀላቀሉ 🎤🔥
+      </p>
+      <div class="post-actions">
+        <button class="btn-small" onclick="likePost(this)">❤️ 4.1k</button>
+        <button class="btn-small" onclick="switchPage('room')">🎙️ ሩሙን ተቀላቀል</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 2: VOICE CHAT ROOM -->
+  <div id="room" class="page">
+    <div class="room-banner">
+      <div>
+        <strong style="color: #ffd700;">FallaRoom</strong>
+        <div style="font-size: 11px; color: #ddd;">ID: 1779726 • 394 ተሳታፊዎች</div>
+      </div>
+      <div style="font-size: 13px;">🏆 548.2k</div>
+    </div>
+
+    <!-- Seats -->
+    <div class="seats-grid">
+      <div class="seat">
+        <div class="seat-circle vip speaking">
+          👑
+          <span class="vip-tag">VIP5</span>
+        </div>
+        <div class="seat-name">Victoria</div>
+      </div>
+      <div class="seat">
+        <div class="seat-circle vip">
+          🎙️
+          <span class="vip-tag">VIP4</span>
+        </div>
+        <div class="seat-name">Adrian</div>
+      </div>
+      <div class="seat">
+        <div class="seat-circle">
+          🎧
+        </div>
+        <div class="seat-name">Elara</div>
+      </div>
+      <div class="seat">
+        <div class="seat-circle vip">
+          🔥
+          <span class="vip-tag">VIP1</span>
+        </div>
+        <div class="seat-name">Julian</div>
+      </div>
+      <div class="seat">
+        <div class="seat-circle">🎤</div>
+        <div class="seat-name">Serena</div>
+      </div>
+      <div class="seat">
+        <div class="seat-circle">➕</div>
+        <div class="seat-name">ክፍት ቦታ</div>
+      </div>
+      <div class="seat">
+        <div class="seat-circle">➕</div>
+        <div class="seat-name">ክፍት ቦታ</div>
+      </div>
+      <div class="seat">
+        <div class="seat-circle">🔒</div>
+        <div class="seat-name">የተቆለፈ</div>
+      </div>
+    </div>
+
+    <!-- Live Chat -->
+    <div class="chat-box" id="chatBox">
+      <div class="chat-msg"><span>ሲስተም:</span> ወደ FallaRoom እንኳን በደህና መጡ!</div>
+      <div class="chat-msg"><span>Victoria:</span> ሰላም ሁላችሁም! የአስተናጋጁ ድምፅ በጣም ደስ ይላል 😊</div>
+    </div>
+
+    <!-- Controls -->
+    <div class="room-controls">
+      <input type="text" id="chatInput" placeholder="መልዕክት ጻፍ..." />
+      <button class="btn-small" onclick="sendMessage()">ላክ</button>
+      <button class="btn-gold" onclick="sendGift()">🎁 ስጦታ</button>
+    </div>
+    <div style="margin-top: 10px; display: flex; gap: 8px;">
+      <button class="btn-small" style="flex: 1;" onclick="toggleMic(this)">🎤 ማይክ ክፈት</button>
+      <button class="btn-small" style="flex: 1;" onclick="earnCoins(50, 'በውይይት በመሳተፍህ 50 ኮይን አገኘህ!')">💰 ኮይን ሰብስብ (+50)</button>
+    </div>
+  </div>
+
+  <!-- PAGE 3: WALLET & WITHDRAWAL -->
+  <div id="wallet" class="page">
+    <div class="wallet-card">
+      <div style="font-size: 13px; opacity: 0.9;">ጠቅላላ ያለህ ኮይን</div>
+      <h1>🪙 <span id="walletCoins">1500</span></h1>
+      <div style="font-size: 14px;">ወደ ገንዘብ ሲቀየር: <strong>$<span id="usdValue">1.50</span> USD</strong> (1000 ኮይን = $1)</div>
+    </div>
+
+    <h3 style="margin-bottom: 10px; font-size: 15px;">ኮይን መሰብሰቢያ ተልዕኮዎች</h3>
+    <div class="task-item">
+      <div>
+        <strong>ዕለታዊ ቼክ-ኢን</strong>
+        <div style="font-size: 12px; color: #aaa;">+100 ኮይን</div>
+      </div>
+      <button class="btn-gold" onclick="earnCoins(100, 'ዕለታዊ 100 ኮይን ተቀብለሃል!')">ውሰድ</button>
+    </div>
+    <div class="task-item">
+      <div>
+        <strong>ማስታወቂያ እይ / ጓደኛ ጋብዝ</strong>
+        <div style="font-size: 12px; color: #aaa;">+250 ኮይን</div>
+      </div>
+      <button class="btn-gold" onclick="earnCoins(250, '250 ኮይን ወደ ቦርሳህ ገብቷል!')">ውሰድ</button>
+    </div>
+
+    <h3 style="margin: 15px 0 10px; font-size: 15px;">ገንዘብ ማውጫ (Withdraw)</h3>
+    <div class="post-card">
+      <div class="form-group">
+        <label>የክፍያ ዘዴ ምረጥ</label>
+        <select id="payMethod">
+          <option value="Telebirr">ቴሌብር (Telebirr)</option>
+          <option value="CBE Birr">ሲቢኢ ብር (CBE Birr)</option>
+          <option value="PayPal">PayPal</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>ስልክ ቁጥር / አካውንት</label>
+        <input type="text" id="payAccount" placeholder="09xxxxxxxx" />
+      </div>
+      <div class="form-group">
+        <label>የምታወጣው ኮይን መጠን (ቢያንስ 1000)</label>
+        <input type="number" id="withdrawAmount" value="1000" min="1000" />
+      </div>
+      <button class="btn-full" onclick="withdrawMoney()">ገንዘብ አውጣ</button>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <div class="bottom-nav">
+    <button class="nav-btn active" onclick="switchPage('square')" id="nav-square">
+      <span class="nav-icon">🌍</span>
+      <span>Square</span>
+    </button>
+    <button class="nav-btn" onclick="switchPage('room')" id="nav-room">
+      <span class="nav-icon">🎙️</span>
+      <span>Voice Room</span>
+    </button>
+    <button class="nav-btn" onclick="switchPage('wallet')" id="nav-wallet">
+      <span class="nav-icon">💰</span>
+      <span>ቦርሳ (Wallet)</span>
+    </button>
+  </div>
+</div>
+
+<script>
+  let coins = 1500;
+  let micOn = false;
+
+  function updateCoinUI() {
+    document.getElementById('coinCount').innerText = coins;
+    document.getElementById('walletCoins').innerText = coins;
+    document.getElementById('usdValue').innerText = (coins / 1000).toFixed(2);
+  }
+
+  function switchPage(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+
+    document.getElementById(pageId).classList.add('active');
+    document.getElementById('nav-' + pageId).classList.add('active');
+
+    const titles = {
+      square: 'Square',
+      room: 'FallaRoom - Voice Chat',
+      wallet: 'የኮይን ቦርሳ እና ማውጫ'
+    };
+    document.getElementById('pageTitle').innerText = titles[pageId];
+  }
+
+  function earnCoins(amount, msg) {
+    coins += amount;
+    updateCoinUI();
+    alert(msg);
+  }
+
+  function likePost(btn) {
+    btn.style.background = '#ff477e';
+    btn.innerText = '❤️ Liked!';
+  }
+
+  function sendMessage() {
+    const input = document.getElementById('chatInput');
+    const text = input.value.trim();
+    if (!text) return;
+
+    const chatBox = document.getElementById('chatBox');
+    const msgDiv = document.createElement('div');
+    msgDiv.className = 'chat-msg';
+    msgDiv.innerHTML = `<span>አንተ:</span> ${text}`;
+    chatBox.appendChild(msgDiv);
+    chatBox.scrollTop = chatBox.scrollHeight;
+    input.value = '';
+  }
+
+  function sendGift() {
+    if (coins < 50) {
+      alert('በቂ ኮይን የለህም!');
+      return;
+    }
+    coins -= 50;
+    updateCoinUI();
+    const chatBox = document.getElementById('chatBox');
+    const msgDiv = document.createElement('div');
+    msgDiv.className = 'chat-msg';
+    msgDiv.innerHTML = `<span>🎁 ስጦታ:</span> ለአስተናጋጁ የ50 ኮይን ወርቅ ስጦታ ላክህ!`;
+    chatBox.appendChild(msgDiv);
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  function toggleMic(btn) {
+    micOn = !micOn;
+    btn.innerText = micOn ? '🔇 ማይክ ዝጋ' : '🎤 ማይክ ክፈት';
+    btn.style.background = micOn ? '#00b09b' : '#3d3d5c';
+  }
+
+  function withdrawMoney() {
+    const amount = parseInt(document.getElementById('withdrawAmount').value);
+    const method = document.getElementById('payMethod').value;
+    const account = document.getElementById('payAccount').value.trim();
+
+    if (!account) {
+      alert('እባክህ ስልክ ቁጥር ወይም አካውንት አስገባ!');
+      return;
+    }
+    if (isNaN(amount) || amount < 1000) {
+      alert('ቢያንስ 1000 ኮይን ማውጣት አለብህ!');
+      return;
+    }
+    if (amount > coins) {
+      alert('ያለህ ኮይን በቂ አይደለም!');
+      return;
+    }
+
+    coins -= amount;
+    updateCoinUI();
+    const usd = (amount / 1000).toFixed(2);
+    alert(`ጥያቄህ ተልኳል! $${usd} በ ${method} (${account}) ይላክልሃል።`);
+  }
+</script>
+
+</body>
+</html>
