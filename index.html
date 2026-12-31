@@ -3,957 +3,452 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Falla Square ET - ቻት እና ድምፅ ሩም</title>
+  <title>300 Levels Firebase + Every-10-Lv Ads Game</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    body { background: #090d16; color: #f8fafc; display: flex; justify-content: center; min-height: 100dvh; }
+    .app { width: 100%; max-width: 460px; background: #111827; min-height: 100dvh; display: flex; flex-direction: column; box-shadow: 0 0 35px rgba(0,0,0,0.8); }
 
-    body {
-      background: #0d0d14;
-      color: #fff;
-      display: flex;
-      justify-content: center;
-      min-height: 100vh;
-      min-height: 100dvh;
-    }
+    .topbar { background: #0b101b; padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1f2937; font-size: 12px; gap: 6px; }
+    .pill { background: #1f2937; border: 1px solid #374151; padding: 5px 9px; border-radius: 999px; font-weight: bold; cursor: pointer; }
+    .pill.gold { color: #fbbf24; border-color: rgba(251,191,36,0.4); }
+    .pill.green { color: #34d399; border-color: rgba(52,211,153,0.4); }
 
-    .app-container {
-      width: 100%;
-      max-width: 450px;
-      background: #171724;
-      min-height: 100vh;
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
-      overflow-x: hidden;
-    }
+    .ad-banner { background: linear-gradient(90deg, #1e293b, #0f172a); border-bottom: 1px dashed #475569; padding: 8px 12px; text-align: center; font-size: 11px; color: #cbd5e1; }
+    .ad-banner strong { color: #fbbf24; }
 
-    /* ===== AUTH SCREEN ===== */
-    #authScreen {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 25px;
-      min-height: 100vh;
-      min-height: 100dvh;
-      background: radial-gradient(circle at top right, #4a00e0, #171724 55%);
-    }
+    .screen { display: none; padding: 14px; flex: 1; flex-direction: column; gap: 10px; }
+    .screen.active { display: flex; }
 
-    .auth-logo {
-      width: 75px;
-      height: 75px;
-      border-radius: 22px;
-      background: linear-gradient(135deg, #ffd200, #f7971e);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 38px;
-      margin-bottom: 12px;
-      box-shadow: 0 8px 25px rgba(247, 151, 30, 0.4);
-    }
+    .card { background: #182234; border: 1px solid #2b3a55; border-radius: 16px; padding: 15px; }
+    h1 { font-size: 21px; color: #fbbf24; margin-bottom: 6px; }
+    h2 { font-size: 16px; line-height: 1.45; margin: 10px 0 12px; }
+    p { font-size: 13px; color: #cbd5e1; line-height: 1.45; }
 
-    .auth-card {
-      width: 100%;
-      background: rgba(37, 37, 56, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 20px;
-      padding: 22px;
-      margin-top: 20px;
-    }
+    input, select { width: 100%; padding: 10px 12px; border-radius: 11px; border: 1px solid #334155; background: #0b101b; color: #fff; font-size: 14px; margin-bottom: 9px; outline: none; }
 
-    .auth-tabs {
-      display: flex;
-      background: #141420;
-      border-radius: 12px;
-      padding: 4px;
-      margin-bottom: 18px;
-    }
+    .btn { width: 100%; padding: 11px; border: none; border-radius: 11px; font-size: 13px; font-weight: bold; cursor: pointer; }
+    .btn-gold { background: linear-gradient(90deg, #f59e0b, #fbbf24); color: #000; }
+    .btn-green { background: linear-gradient(90deg, #10b981, #34d399); color: #000; }
+    .btn-dark { background: #263349; color: #fff; border: 1px solid #3b4d6b; }
 
-    .auth-tab {
-      flex: 1;
-      padding: 10px;
-      border: none;
-      background: transparent;
-      color: #999;
-      font-weight: bold;
-      border-radius: 9px;
-      cursor: pointer;
-    }
+    .opt { width: 100%; text-align: left; padding: 11px 13px; border-radius: 11px; background: #0f172a; color: #fff; border: 1px solid #334155; margin-bottom: 7px; cursor: pointer; font-size: 14px; }
+    .opt:hover { border-color: #fbbf24; background: #1e293b; }
 
-    .auth-tab.active {
-      background: linear-gradient(135deg, #6a11cb, #2575fc);
-      color: #fff;
-    }
+    .meta-row { display: flex; justify-content: space-between; font-size: 12px; color: #94a3b8; margin-bottom: 5px; }
+    .bar-wrap { height: 8px; background: #263349; border-radius: 999px; overflow: hidden; margin-bottom: 10px; }
+    .bar { height: 100%; background: linear-gradient(90deg, #38bdf8, #fbbf24); width: 0%; transition: width 0.25s; }
 
-    /* ===== MAIN APP ===== */
-    #mainApp {
-      display: none;
-      flex-direction: column;
-      min-height: 100vh;
-      min-height: 100dvh;
-      padding-bottom: calc(68px + env(safe-area-inset-bottom));
-    }
+    .tier-badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: bold; background: #2563eb; color: #fff; }
+    .tier-badge.hard { background: #dc2626; }
+    .tier-badge.mid { background: #d97706; }
 
-    .header {
-      padding: 12px 14px;
-      background: linear-gradient(135deg, #6a11cb, #2575fc);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
+    .feedback { margin-top: 8px; padding: 9px; border-radius: 10px; font-size: 12px; display: none; }
+    .nav-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
 
-    .header-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .payout-item { background: #0b101b; border: 1px solid #334155; border-radius: 12px; padding: 10px; margin-bottom: 8px; font-size: 12px; }
+    .payout-item.paid { border-color: #10b981; opacity: 0.85; }
+    .tag-pending { color: #fbbf24; font-weight: bold; }
+    .tag-paid { color: #34d399; font-weight: bold; }
 
-    .header h2 {
-      font-size: 16px;
-      font-weight: bold;
-    }
-
-    .header-badges {
-      display: flex;
-      gap: 6px;
-    }
-
-    .coin-badge {
-      background: rgba(0, 0, 0, 0.4);
-      padding: 5px 10px;
-      border-radius: 20px;
-      font-size: 12px;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      border: 1px solid #ffd700;
-      color: #ffd700;
-      cursor: pointer;
-      font-weight: bold;
-    }
-
-    .bean-badge {
-      border-color: #00f5a0;
-      color: #00f5a0;
-    }
-
-    .page {
-      display: none;
-      padding: 14px;
-      flex: 1;
-      overflow-y: auto;
-    }
-
-    .page.active {
-      display: block;
-    }
-
-    /* Forms & Buttons */
-    .form-group {
-      margin-bottom: 12px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 12px;
-      margin-bottom: 5px;
-      color: #ccc;
-    }
-
-    .form-group input,
-    .form-group select {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 12px;
-      border: 1px solid #3c3c57;
-      background: #141420;
-      color: #fff;
-      font-size: 14px;
-      outline: none;
-    }
-
-    .btn-primary {
-      width: 100%;
-      padding: 12px;
-      border-radius: 12px;
-      border: none;
-      background: linear-gradient(90deg, #f7971e, #ffd200);
-      color: #000;
-      font-weight: bold;
-      font-size: 14px;
-      cursor: pointer;
-    }
-
-    .btn-full {
-      width: 100%;
-      padding: 12px;
-      border-radius: 12px;
-      border: none;
-      background: linear-gradient(90deg, #00b09b, #96c93d);
-      color: #000;
-      font-weight: bold;
-      font-size: 14px;
-      cursor: pointer;
-    }
-
-    .btn-small {
-      background: #363654;
-      color: #fff;
-      border: none;
-      padding: 7px 11px;
-      border-radius: 15px;
-      font-size: 12px;
-      cursor: pointer;
-    }
-
-    .btn-gold {
-      background: linear-gradient(90deg, #f7971e, #ffd200);
-      color: #000;
-      border: none;
-      padding: 7px 12px;
-      border-radius: 16px;
-      font-weight: bold;
-      font-size: 12px;
-      cursor: pointer;
-    }
-
-    /* Cards */
-    .card {
-      background: #222235;
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.05);
-    }
-
-    .post-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .avatar {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: linear-gradient(45deg, #ff7eb3, #ff758c);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: bold;
-      font-size: 14px;
-      flex-shrink: 0;
-    }
-
-    .post-img {
-      width: 100%;
-      height: 160px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #3a1c71, #d76d77, #ffaf7b);
-      margin: 10px 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 44px;
-    }
-
-    .post-actions {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 8px;
-      font-size: 12px;
-      color: #ccc;
-    }
-
-    /* Voice Room */
-    .room-banner {
-      background: linear-gradient(135deg, #0f3d3e, #1a5f5f);
-      border-radius: 15px;
-      padding: 12px;
-      margin-bottom: 14px;
-      border: 1px solid rgba(255, 215, 0, 0.35);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .seats-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-      text-align: center;
-    }
-
-    .seat-circle {
-      width: 54px;
-      height: 54px;
-      margin: 0 auto 4px;
-      border-radius: 50%;
-      background: #28283e;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      position: relative;
-      border: 2px solid #4c4c6d;
-    }
-
-    .seat-circle.vip {
-      border: 2.5px solid #ffd700;
-      box-shadow: 0 0 12px rgba(255, 215, 0, 0.55);
-      background: linear-gradient(135deg, #3b2d10, #1f1a0d);
-    }
-
-    .seat-circle.speaking {
-      animation: pulse 1.3s infinite;
-    }
-
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(0, 255, 170, 0.7); }
-      70% { box-shadow: 0 0 0 9px rgba(0, 255, 170, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(0, 255, 170, 0); }
-    }
-
-    .vip-tag {
-      position: absolute;
-      bottom: -6px;
-      background: linear-gradient(90deg, #ffb703, #fb8500);
-      color: #000;
-      font-size: 9px;
-      font-weight: bold;
-      padding: 1px 5px;
-      border-radius: 8px;
-    }
-
-    .seat-name {
-      font-size: 11px;
-      color: #ddd;
-    }
-
-    .chat-box {
-      background: rgba(0, 0, 0, 0.35);
-      border-radius: 12px;
-      height: 145px;
-      overflow-y: auto;
-      padding: 10px;
-      margin-bottom: 10px;
-      font-size: 12px;
-    }
-
-    .chat-msg {
-      margin-bottom: 6px;
-      padding: 5px 8px;
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 8px;
-      line-height: 1.35;
-    }
-
-    .chat-msg span {
-      color: #ffd700;
-      font-weight: bold;
-    }
-
-    .room-controls {
-      display: flex;
-      gap: 6px;
-    }
-
-    .room-controls input {
-      flex: 1;
-      padding: 10px 12px;
-      border-radius: 20px;
-      border: 1px solid #3c3c57;
-      background: #28283e;
-      color: #fff;
-      font-size: 13px;
-      outline: none;
-    }
-
-    /* Wallet & Recharge Packs */
-    .wallet-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .stat-box {
-      background: linear-gradient(135deg, #2b1055, #4361ee);
-      border-radius: 14px;
-      padding: 14px;
-      text-align: center;
-    }
-
-    .stat-box.green {
-      background: linear-gradient(135deg, #0f3d3e, #00b09b);
-    }
-
-    .stat-box h3 {
-      font-size: 20px;
-      margin: 4px 0;
-    }
-
-    .packs-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .pack-item {
-      background: #2c2c44;
-      border: 1px solid #ffd70066;
-      border-radius: 12px;
-      padding: 10px 6px;
-      text-align: center;
-      cursor: pointer;
-    }
-
-    .pack-item:hover {
-      background: #3a3a5c;
-    }
-
-    .pack-item strong {
-      color: #ffd700;
-      font-size: 14px;
-      display: block;
-    }
-
-    .pack-item span {
-      font-size: 11px;
-      color: #ddd;
-    }
-
-    .admin-box {
-      background: rgba(255, 215, 0, 0.08);
-      border: 1px dashed #ffd700;
-      border-radius: 14px;
-      padding: 12px;
-      margin-top: 12px;
-      font-size: 12px;
-    }
-
-    .sub-tabs {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .sub-tab {
-      flex: 1;
-      padding: 9px;
-      border-radius: 10px;
-      border: none;
-      background: #252538;
-      color: #bbb;
-      font-size: 12px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .sub-tab.active {
-      background: #ffd700;
-      color: #000;
-    }
-
-    /* Bottom Navigation */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      width: 100%;
-      max-width: 450px;
-      height: calc(62px + env(safe-area-inset-bottom));
-      padding-bottom: env(safe-area-inset-bottom);
-      background: #12121e;
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      border-top: 1px solid #2b2b42;
-      z-index: 30;
-    }
-
-    .nav-btn {
-      background: none;
-      border: none;
-      color: #888;
-      font-size: 11px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      cursor: pointer;
-      padding: 6px 12px;
-    }
-
-    .nav-btn.active {
-      color: #ffd700;
-      font-weight: bold;
-    }
-
-    .nav-icon {
-      font-size: 20px;
-    }
-
-    .logout-btn {
-      background: rgba(255, 71, 87, 0.2);
-      color: #ff6b81;
-      border: 1px solid rgba(255, 71, 87, 0.4);
-      padding: 4px 8px;
-      border-radius: 10px;
-      font-size: 11px;
-      cursor: pointer;
-    }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 50; align-items: center; justify-content: center; padding: 16px; }
+    .modal.active { display: flex; }
+    .modal-box { width: 100%; max-width: 390px; background: #182234; border: 1px solid #fbbf24; border-radius: 16px; padding: 18px; text-align: center; }
   </style>
 </head>
 <body>
+<div class="app">
+  <div class="topbar">
+    <div class="pill gold" onclick="showScreen('gameScreen')">Lv <span id="lvTop">1</span>/300</div>
+    <div class="pill green" onclick="showScreen('walletScreen')">💰 <span id="rewardTop">0.00</span> ብር</div>
+    <div class="pill" onclick="openAdminGate()">👑 Admin</div>
+  </div>
 
-<div class="app-container">
+  <!-- AD_HOOKS: Banner Ad Slot -->
+  <div class="ad-banner" id="adBannerSlot">
+    📢 <strong>Ad Slot (Banner):</strong> በየ 10 ሌቭሉ ማስታወቂያ ይታያል • Firebase Sync: <span id="syncLabel">Connecting...</span>
+  </div>
 
-  <!-- ========== LOGIN / SIGN UP ========== -->
-  <div id="authScreen">
-    <div class="auth-logo">🎙️</div>
-    <h1 style="font-size: 23px;">Falla Square ET</h1>
-    <p style="font-size: 13px; color: #bbb; margin-top: 4px; text-align: center;">
-      በብር፣ በቴሌብር እና በCBE Birr የሚሰራ ቻት እና ድምፅ ሩም
-    </p>
-
-    <div class="auth-card">
-      <div class="auth-tabs">
-        <button class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">ግባ (Login)</button>
-        <button class="auth-tab" id="tabSignup" onclick="switchAuthTab('signup')">ተመዝገብ (Sign Up)</button>
-      </div>
-
-      <form id="loginForm" onsubmit="handleAuth(event, 'login')">
-        <div class="form-group">
-          <label>ስልክ ቁጥር</label>
-          <input type="text" id="loginUser" placeholder="09xxxxxxxx" required />
-        </div>
-        <div class="form-group">
-          <label>የይለፍ ቃል</label>
-          <input type="password" id="loginPass" placeholder="••••••" required />
-        </div>
-        <button type="submit" class="btn-primary">ወደ አፑ ግባ</button>
-      </form>
-
-      <form id="signupForm" style="display: none;" onsubmit="handleAuth(event, 'signup')">
-        <div class="form-group">
-          <label>ሙሉ ስም</label>
-          <input type="text" id="signupName" placeholder="ለምሳሌ፡ አበበ ከበደ" required />
-        </div>
-        <div class="form-group">
-          <label>ስልክ ቁጥር</label>
-          <input type="text" id="signupPhone" placeholder="09xxxxxxxx" required />
-        </div>
-        <div class="form-group">
-          <label>አዲስ የይለፍ ቃል</label>
-          <input type="password" id="signupPass" placeholder="ቢያንስ 4 ፊደላት/ቁጥሮች" minlength="4" required />
-        </div>
-        <button type="submit" class="btn-full">አካውንት ክፈት</button>
+  <!-- 1. LOGIN -->
+  <div id="loginScreen" class="screen active">
+    <div class="card" style="text-align:center;">
+      <div style="font-size:46px; margin-bottom:8px;">🔥</div>
+      <h1>300 Levels + Firebase</h1>
+      <p>በየ 10 ሌቭሉ ማስታወቂያ ይከፈታል፤ ውጤት እና የክፍያ ጥያቄዎች በFirebase ይቀመጣሉ።</p>
+      <form onsubmit="loginPlayer(event)">
+        <input type="text" id="nameInput" placeholder="ሙሉ ስም" required />
+        <input type="tel" id="phoneInput" placeholder="ስልክ ቁጥር (09xxxxxxxx)" required />
+        <button class="btn btn-gold" type="submit">ግባ እና ጀምር</button>
       </form>
     </div>
   </div>
 
-  <!-- ========== MAIN APP ========== -->
-  <div id="mainApp">
-    <div class="header">
-      <div class="header-left">
-        <h2 id="pageTitle">Square</h2>
-        <button class="logout-btn" onclick="logout()">ውጣ</button>
+  <!-- 2. GAME -->
+  <div id="gameScreen" class="screen">
+    <div class="meta-row">
+      <span>ተጫዋች: <strong id="playerLabel"></strong></span>
+      <span>Ad Breaks: <strong id="adsCountLabel">0</strong></span>
+    </div>
+    <div class="bar-wrap"><div class="bar" id="progressBar"></div></div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="tier-badge" id="tierBadge">ቀላል (1-60)</span>
+        <span style="font-size:12px; color:#fbbf24;">+<span id="lvReward">0.50</span> ብር</span>
       </div>
-      <div class="header-badges">
-        <div class="coin-badge" onclick="openWalletTab('buy')" title="የግዢ ኮይን">
-          🪙 <span id="topCoins">500</span>
-        </div>
-        <div class="coin-badge bean-badge" onclick="openWalletTab('withdraw')" title="የሚወጣ ፖይንት">
-          💎 <span id="topBeans">0</span>
-        </div>
-      </div>
+      <h2 id="qText"></h2>
+      <div id="optsBox"></div>
+      <div class="feedback" id="feedbackBox"></div>
     </div>
 
-    <!-- PAGE 1: SQUARE FEED -->
-    <div id="square" class="page active">
-      <div class="card">
-        <div class="post-header">
-          <div class="avatar">ST</div>
-          <div>
-            <strong>Sweet Tyler</strong>
-            <div style="font-size: 11px; color: #aaa;">#AddisAbaba #Live</div>
-          </div>
-        </div>
-        <p style="font-size: 13px; line-height: 1.4;">
-          እንኳን ወደ አዲሱ የFalla Square ET ገፅ መጣችሁ! ስጦታ በመላክ እና በድምፅ ሩም በመሳተፍ ገቢ ማግኘት ትችላላችሁ። ✨
-        </p>
-        <div class="post-img">🌄</div>
-        <div class="post-actions">
-          <button class="btn-small" onclick="likePost(this)">❤️ 12.3k</button>
-          <button class="btn-gold" onclick="sendGift(100, 'Sweet Tyler')">🎁 ስጦታ ላክ (100🪙)</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="post-header">
-          <div class="avatar" style="background: linear-gradient(45deg, #4facfe, #00f2fe);">EJ</div>
-          <div>
-            <strong>Ethan Jameson</strong>
-            <div style="font-size: 11px; color: #aaa;">#VoiceRoomParty</div>
-          </div>
-        </div>
-        <p style="font-size: 13px; line-height: 1.4;">
-          ዛሬ ማታ በFallaRoom ልዩ የድምፅ ውይይት አለን! ኑ ተቀላቀሉ 🎤🔥
-        </p>
-        <div class="post-actions">
-          <button class="btn-small" onclick="likePost(this)">❤️ 4.1k</button>
-          <button class="btn-gold" onclick="switchPage('room')">🎙️ ሩሙን ተቀላቀል</button>
-        </div>
-      </div>
+    <div class="nav-row">
+      <button class="btn btn-dark" onclick="jumpToNextTen()">⏭️ +10 Lv</button>
+      <button class="btn btn-dark" onclick="showScreen('walletScreen')">💳 ቦርሳ</button>
+      <button class="btn btn-dark" onclick="resetProgress()">🔄 ዳግም</button>
     </div>
+  </div>
 
-    <!-- PAGE 2: VOICE CHAT ROOM -->
-    <div id="room" class="page">
-      <div class="room-banner">
-        <div>
-          <strong style="color: #ffd700;">FallaRoom ET</strong>
-          <div style="font-size: 11px; color: #ddd;">40% የመድረክ / 60% የአስተናጋጅ</div>
-        </div>
-        <div style="font-size: 12px; font-weight: bold;">🏆 <span id="roomGiftTotal">0</span> 🪙</div>
-      </div>
-
-      <div class="seats-grid">
-        <div class="seat">
-          <div class="seat-circle vip speaking">👑<span class="vip-tag">VIP5</span></div>
-          <div class="seat-name">Victoria</div>
-        </div>
-        <div class="seat">
-          <div class="seat-circle vip">🎙️<span class="vip-tag">VIP4</span></div>
-          <div class="seat-name">Adrian</div>
-        </div>
-        <div class="seat">
-          <div class="seat-circle">🎧</div>
-          <div class="seat-name">Elara</div>
-        </div>
-        <div class="seat">
-          <div class="seat-circle vip">🔥<span class="vip-tag">VIP1</span></div>
-          <div class="seat-name">Julian</div>
-        </div>
-      </div>
-
-      <div class="chat-box" id="chatBox">
-        <div class="chat-msg"><span>ሲስተም:</span> እንኳን በደህና መጡ! ስጦታ ሲላክ 60% ለአስተናጋጁ፣ 40% ለመድረኩ ይከፋፈላል።</div>
-      </div>
-
-      <div class="room-controls">
-        <input type="text" id="chatInput" placeholder="መልዕክት ጻፍ..." />
-        <button class="btn-small" onclick="sendMessage()">ላክ</button>
-        <button class="btn-gold" onclick="sendGift(100, 'Victoria')">🎁 100</button>
-      </div>
-      <div style="margin-top: 8px; display: flex; gap: 6px;">
-        <button class="btn-small" style="flex: 1; padding: 9px;" onclick="toggleMic(this)">🎤 ማይክ ክፈት</button>
-        <button class="btn-gold" style="flex: 1; padding: 9px;" onclick="receiveDemoGift(500)">💎 ስጦታ ተቀበል (+500)</button>
-      </div>
-      <p style="font-size: 10px; color: #999; text-align: center; margin-top: 5px;">
-        *"ስጦታ ተቀበል" የሚለው ቁልፍ እንደ አስተናጋጅ (Host) 60% ድርሻህን (300💎) እንዴት እንደምታገኝ ለማሳየት ነው።
-      </p>
+  <!-- 3. WALLET -->
+  <div id="walletScreen" class="screen">
+    <div class="card">
+      <h1>የሽልማት ቦርሳ</h1>
+      <p>ቀሪ ሽልማት፡ <strong style="color:#34d399; font-size:18px;"><span id="walletBirr">0.00</span> ብር</strong></p>
+      <select id="payoutMethod">
+        <option value="Telebirr">ቴሌብር (Telebirr)</option>
+        <option value="CBE Birr">ሲቢኢ ብር (CBE Birr)</option>
+      </select>
+      <input type="number" id="payoutAmount" value="50" min="50" step="1" />
+      <button class="btn btn-green" onclick="requestPayout()">📩 የክፍያ ጥያቄ ላክ</button>
+      <div id="playerRequests" style="margin-top:12px;"></div>
+      <button class="btn btn-dark" style="margin-top:10px;" onclick="showScreen('gameScreen')">⬅ ወደ ጌሙ</button>
     </div>
+  </div>
 
-    <!-- PAGE 3: WALLET (BUY + WITHDRAW + ADMIN 40%) -->
-    <div id="wallet" class="page">
-      <div class="wallet-grid">
-        <div class="stat-box">
-          <div style="font-size: 11px;">የግዢ ኮይን (Coins)</div>
-          <h3>🪙 <span id="walletCoins">500</span></h3>
-          <div style="font-size: 10px;">10 ኮይን = 1 ብር</div>
-        </div>
-        <div class="stat-box green">
-          <div style="font-size: 11px;">የሚወጣ ፖይንት (60%)</div>
-          <h3>💎 <span id="walletBeans">0</span></h3>
-          <div style="font-size: 10px;">≈ <strong id="beansBirr">0.00</strong> ብር</div>
-        </div>
+  <!-- 4. ADMIN PAYOUT QUEUE -->
+  <div id="adminScreen" class="screen">
+    <div class="card">
+      <h1>👑 የባለቤት ክፍያ መቆጣጠሪያ</h1>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:10px 0;">
+        <div class="payout-item">Pending<br/><strong style="color:#fbbf24;" id="adminPendingSum">0.00</strong> ብር</div>
+        <div class="payout-item">Paid<br/><strong style="color:#34d399;" id="adminPaidSum">0.00</strong> ብር</div>
       </div>
-
-      <div class="sub-tabs">
-        <button class="sub-tab active" id="subTabBuy" onclick="switchWalletTab('buy')">ኮይን ግዛ (Recharge)</button>
-        <button class="sub-tab" id="subTabWithdraw" onclick="switchWalletTab('withdraw')">ብር አውጣ (Withdraw)</button>
-      </div>
-
-      <!-- BUY COINS SECTION -->
-      <div id="buySection" class="card">
-        <p style="font-size: 12px; color: #ccc; margin-bottom: 10px;">
-          በቴሌብር ወይም CBE Birr ኮይን ይግዙ (<strong>1 ብር = 10 ኮይን</strong>):
-        </p>
-        <div class="packs-grid">
-          <div class="pack-item" onclick="selectPack(50)">
-            <strong>500 🪙</strong>
-            <span>50 ብር</span>
-          </div>
-          <div class="pack-item" onclick="selectPack(100)">
-            <strong>1,000 🪙</strong>
-            <span>100 ብር</span>
-          </div>
-          <div class="pack-item" onclick="selectPack(500)">
-            <strong>5,000 🪙</strong>
-            <span>500 ብር</span>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label>የመክፈያ ዘዴ</label>
-          <select id="buyMethod">
-            <option value="Telebirr">ቴሌብር (Telebirr)</option>
-            <option value="CBE Birr">ሲቢኢ ብር (CBE Birr)</option>
-            <option value="Amole / Chapa">Chapa / ካርድ</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>የብር መጠን (ETB)</label>
-          <input type="number" id="buyBirrAmount" value="100" min="10" />
-        </div>
-        <button class="btn-primary" onclick="buyCoins()">ኮይን ግዛ (Demo ክፍያ)</button>
-      </div>
-
-      <!-- WITHDRAW SECTION -->
-      <div id="withdrawSection" class="card" style="display: none;">
-        <p style="font-size: 12px; color: #ccc; margin-bottom: 10px;">
-          ከስጦታ ያገኙትን ፖይንት (💎) ወደ ብር ቀይረው ያውጡ (<strong>10 ፖይንት = 1 ብር</strong>):
-        </p>
-        <div class="form-group">
-          <label>የክፍያ ዘዴ</label>
-          <select id="payMethod">
-            <option value="Telebirr">ቴሌብር (Telebirr)</option>
-            <option value="CBE Birr">ሲቢኢ ብር (CBE Birr)</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label>ስልክ ቁጥር</label>
-          <input type="text" id="payAccount" placeholder="09xxxxxxxx" />
-        </div>
-        <div class="form-group">
-          <label>የሚያወጡት ፖይንት (ቢያንስ 100 💎 = 10 ብር)</label>
-          <input type="number" id="withdrawAmount" value="100" min="100" />
-        </div>
-        <button class="btn-full" onclick="withdrawMoney()">ወደ ብር ቀይረህ አውጣ</button>
-      </div>
-
-      <!-- ADMIN REVENUE PANEL (40% COMMISSION) -->
-      <div class="admin-box">
-        <strong style="color: #ffd700;">👑 የአንተ (የአፕ ባለቤት) ገቢ መቆጣጠሪያ (40% ድርሻ)</strong>
-        <div style="margin-top: 6px; display: flex; justify-content: space-between;">
-          <span>የተሰበሰበ ኮሚሽን (40%):</span>
-          <strong style="color: #00f5a0;"><span id="adminCoins">0</span> 🪙 (<span id="adminBirr">0.00</span> ብር)</strong>
-        </div>
-      </div>
-    </div>
-
-    <!-- Bottom Nav -->
-    <div class="bottom-nav">
-      <button class="nav-btn active" onclick="switchPage('square')" id="nav-square">
-        <span class="nav-icon">🌍</span>
-        <span>Square</span>
-      </button>
-      <button class="nav-btn" onclick="switchPage('room')" id="nav-room">
-        <span class="nav-icon">🎙️</span>
-        <span>Voice Room</span>
-      </button>
-      <button class="nav-btn" onclick="switchPage('wallet')" id="nav-wallet">
-        <span class="nav-icon">💰</span>
-        <span>ቦርሳ</span>
-      </button>
+      <div id="adminQueue"></div>
+      <button class="btn btn-dark" style="margin-top:10px;" onclick="showScreen('gameScreen')">⬅ ውጣ</button>
     </div>
   </div>
 </div>
 
-<script>
-  // Ratios (1 ETB = 10 Coins | 40% Admin / 60% Host)
-  const COINS_PER_BIRR = 10;
-  const ADMIN_SHARE = 0.40;
-  const HOST_SHARE = 0.60;
+<!-- EVERY-10-LEVELS AD GATE MODAL -->
+<div class="modal" id="adModal">
+  <div class="modal-box">
+    <h2 style="color:#fbbf24; margin-top:0;">🎬 የ10 ሌቭል ማስታወቂያ</h2>
+    <p id="adCountdownText">ማስታወቂያው እየተጠናቀቀ ነው... 5s</p>
+    <div id="adScriptMount" style="margin:10px 0; font-size:11px; color:#94a3b8;">
+      <!-- AD_HOOKS: Replace with real AdSense/Rewarded tag when live -->
+    </div>
+    <button class="btn btn-green" id="claimAdBtn" disabled onclick="continueAfterAd()">ቀጥል (+3.00 ብር Ad ቦነስ)</button>
+  </div>
+</div>
 
-  let currentUser = localStorage.getItem('et_user') || null;
-  let coins = parseInt(localStorage.getItem('et_coins')) || 500;
-  let beans = parseInt(localStorage.getItem('et_beans')) || 0;
-  let adminCommission = parseInt(localStorage.getItem('et_admin')) || 0;
-  let roomGifts = 0;
-  let micOn = false;
+<script type="module">
+  import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js';
+  import { getAuth, signInAnonymously, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js';
+  import {
+    getFirestore, doc, setDoc, onSnapshot, collection, addDoc, updateDoc, query, orderBy, serverTimestamp
+  } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
 
-  if (currentUser) showMainApp(currentUser);
+  // 1) የራስህን Firebase Config እዚህ ቅዳ
+  const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT.firebaseapp.com",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_PROJECT.appspot.com",
+    messagingSenderId: "YOUR_SENDER_ID",
+    appId: "YOUR_APP_ID"
+  };
 
-  function saveState() {
-    localStorage.setItem('et_coins', coins);
-    localStorage.setItem('et_beans', beans);
-    localStorage.setItem('et_admin', adminCommission);
+  const TOTAL_LEVELS = 300;
+  const ADMIN_PIN = '1234'; // ለሙከራ ብቻ፤ ለምርት Backend/Custom Claims ተጠቀም
+
+  let db = null, auth = null, uid = null, firebaseReady = false;
+  let state = JSON.parse(localStorage.getItem('fb_game_state')) || {
+    name: '', phone: '', level: 1, rewardBirr: 0, adsWatched: 0, lastAdForLevel: 0
+  };
+  let payouts = [];
+  let pendingNextLevel = null;
+  let adTimer = null;
+
+  function saveLocal() {
+    localStorage.setItem('fb_game_state', JSON.stringify(state));
   }
 
-  function updateUI() {
-    saveState();
-    document.getElementById('topCoins').innerText = coins;
-    document.getElementById('walletCoins').innerText = coins;
-    document.getElementById('topBeans').innerText = beans;
-    document.getElementById('walletBeans').innerText = beans;
-    document.getElementById('beansBirr').innerText = (beans / COINS_PER_BIRR).toFixed(2);
-    document.getElementById('adminCoins').innerText = adminCommission;
-    document.getElementById('adminBirr').innerText = (adminCommission / COINS_PER_BIRR).toFixed(2);
-    document.getElementById('roomGiftTotal').innerText = roomGifts;
+  async function syncPlayerDoc() {
+    saveLocal();
+    if (!firebaseReady || !uid) return;
+    await setDoc(doc(db, 'players', uid), {
+      ...state,
+      updatedAt: serverTimestamp()
+    }, { merge: true });
   }
 
-  function switchAuthTab(tab) {
-    document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
-    document.getElementById('signupForm').style.display = tab === 'signup' ? 'block' : 'none';
-    document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
-    document.getElementById('tabSignup').classList.toggle('active', tab === 'signup');
+  function initFirebase() {
+    try {
+      if (firebaseConfig.apiKey === "YOUR_API_KEY") {
+        document.getElementById('syncLabel').innerText = 'Local Demo (Add Firebase Config)';
+        return;
+      }
+      const app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = getFirestore(app);
+
+      signInAnonymously(auth).catch(() => {
+        document.getElementById('syncLabel').innerText = 'Auth Error';
+      });
+
+      onAuthStateChanged(auth, (user) => {
+        if (!user) return;
+        uid = user.uid;
+        firebaseReady = true;
+        document.getElementById('syncLabel').innerText = 'Live Firestore';
+
+        onSnapshot(doc(db, 'players', uid), (snap) => {
+          if (snap.exists()) {
+            state = { ...state, ...snap.data() };
+            saveLocal();
+            renderAll();
+          }
+        });
+
+        const q = query(collection(db, 'payouts'), orderBy('createdAt', 'desc'));
+        onSnapshot(q, (snap) => {
+          payouts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          renderPayouts();
+        });
+      });
+    } catch {
+      document.getElementById('syncLabel').innerText = 'Offline/Config Needed';
+    }
   }
 
-  function handleAuth(e, type) {
+  window.showScreen = (id) => {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    renderAll();
+  };
+
+  window.openAdminGate = () => {
+    const pin = prompt('የAdmin PIN አስገባ:');
+    if (pin === ADMIN_PIN) showScreen('adminScreen');
+    else if (pin !== null) alert('የተሳሳተ PIN!');
+  };
+
+  window.loginPlayer = async (e) => {
     e.preventDefault();
-    currentUser = type === 'signup'
-      ? (document.getElementById('signupName').value.trim() || 'አዲስ ተጠቃሚ')
-      : (document.getElementById('loginUser').value.trim() || 'ተጠቃሚ');
-    localStorage.setItem('et_user', currentUser);
-    showMainApp(currentUser);
+    state.name = document.getElementById('nameInput').value.trim();
+    state.phone = document.getElementById('phoneInput').value.trim();
+    await syncPlayerDoc();
+    showScreen('gameScreen');
+  };
+
+  function getLevelConfig(lv) {
+    if (lv <= 60) {
+      const a = (lv * 3) % 20 + 2, b = (lv * 5) % 15 + 1;
+      return { tier: 'ቀላል (1-60)', cls: '', q: `[Lv ${lv}] ${a} + ${b} = ?`, ans: a + b, reward: 0.50 };
+    }
+    if (lv <= 120) {
+      const a = (lv * 4) % 30 + 10, b = (lv * 2) % 12 + 3;
+      return { tier: 'መካከለኛ (61-120)', cls: 'mid', q: `[Lv ${lv}] ${a} × ${b} = ?`, ans: a * b, reward: 1.00 };
+    }
+    if (lv <= 200) {
+      const base = (lv % 12) + 4;
+      return { tier: 'ከባድ (121-200)', cls: 'mid', q: `[Lv ${lv}] ${base}² = ?`, ans: base * base, reward: 2.00 };
+    }
+    if (lv <= 260) {
+      const x = (lv % 19) + 7, k = (lv % 7) + 3;
+      return { tier: 'በጣም ከባድ (201-260)', cls: 'hard', q: `[Lv ${lv}] (x - ${lv}) ÷ ${k} = ${x} → x = ?`, ans: x * k + lv, reward: 3.50 };
+    }
+    const n = (lv % 25) + 15;
+    return { tier: 'ማስተር (261-300)', cls: 'hard', q: `[Lv ${lv}] ከ1 እስከ ${n} ድምር = ?`, ans: (n * (n + 1)) / 2, reward: 6.00 };
   }
 
-  function showMainApp(user) {
-    document.getElementById('authScreen').style.display = 'none';
-    document.getElementById('mainApp').style.display = 'flex';
-    updateUI();
+  function buildOptions(correct) {
+    const set = new Set([correct]);
+    while (set.size < 4) {
+      const off = Math.floor(Math.random() * 25) + 1;
+      set.add(Math.random() > 0.5 ? correct + off : Math.max(1, correct - off));
+    }
+    return [...set].sort(() => Math.random() - 0.5);
   }
 
-  function logout() {
-    localStorage.removeItem('et_user');
-    currentUser = null;
-    document.getElementById('mainApp').style.display = 'none';
-    document.getElementById('authScreen').style.display = 'flex';
+  function triggerEvery10LevelsAd(nextLv) {
+    pendingNextLevel = nextLv;
+    let sec = 5;
+    const btn = document.getElementById('claimAdBtn');
+    const txt = document.getElementById('adCountdownText');
+    btn.disabled = true;
+    txt.innerText = `የ10 ሌቭል ማስታወቂያ እየተጠናቀቀ ነው... ${sec}s`;
+    document.getElementById('adModal').classList.add('active');
+
+    clearInterval(adTimer);
+    adTimer = setInterval(() => {
+      sec -= 1;
+      if (sec <= 0) {
+        clearInterval(adTimer);
+        txt.innerText = 'ማስታወቂያው ተጠናቋል!';
+        btn.disabled = false;
+      } else {
+        txt.innerText = `የ10 ሌቭል ማስታወቂያ እየተጠናቀቀ ነው... ${sec}s`;
+      }
+    }, 1000);
   }
 
-  function switchPage(pageId) {
-    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById(pageId).classList.add('active');
-    document.getElementById('nav-' + pageId).classList.add('active');
-    const titles = { square: 'Square', room: 'FallaRoom', wallet: 'ቦርሳ (ETB)' };
-    document.getElementById('pageTitle').innerText = titles[pageId];
-  }
+  window.continueAfterAd = async () => {
+    state.adsWatched += 1;
+    state.rewardBirr += 3.00;
+    if (pendingNextLevel) {
+      state.level = pendingNextLevel;
+      state.lastAdForLevel = pendingNextLevel;
+      pendingNextLevel = null;
+    }
+    document.getElementById('adModal').classList.remove('active');
+    await syncPlayerDoc();
+    renderAll();
+  };
 
-  function openWalletTab(tab) {
-    switchPage('wallet');
-    switchWalletTab(tab);
-  }
-
-  function switchWalletTab(tab) {
-    document.getElementById('buySection').style.display = tab === 'buy' ? 'block' : 'none';
-    document.getElementById('withdrawSection').style.display = tab === 'withdraw' ? 'block' : 'none';
-    document.getElementById('subTabBuy').classList.toggle('active', tab === 'buy');
-    document.getElementById('subTabWithdraw').classList.toggle('active', tab === 'withdraw');
-  }
-
-  function selectPack(birr) {
-    document.getElementById('buyBirrAmount').value = birr;
-  }
-
-  function buyCoins() {
-    const birr = parseFloat(document.getElementById('buyBirrAmount').value);
-    const method = document.getElementById('buyMethod').value;
-    if (isNaN(birr) || birr < 10) {
-      alert('ቢያንስ 10 ብር መግዛት አለብህ!');
+  async function advanceLevel(targetLv) {
+    if (targetLv > 1 && targetLv % 10 === 0 && state.lastAdForLevel !== targetLv) {
+      await syncPlayerDoc();
+      triggerEvery10LevelsAd(targetLv);
       return;
     }
-    const addedCoins = Math.floor(birr * COINS_PER_BIRR);
-    coins += addedCoins;
-    updateUI();
-    alert(`በ ${method} ${birr} ብር ከፍለህ ${addedCoins} 🪙 ኮይን አግኝተሃል!`);
+    state.level = targetLv;
+    await syncPlayerDoc();
+    renderAll();
   }
 
-  function sendGift(amount, receiver) {
-    if (coins < amount) {
-      alert('በቂ ኮይን የለህም! እባክህ ከቦርሳህ ኮይን ግዛ።');
-      openWalletTab('buy');
-      return;
+  function renderLevel() {
+    const cfg = getLevelConfig(state.level);
+    const badge = document.getElementById('tierBadge');
+    badge.innerText = cfg.tier;
+    badge.className = 'tier-badge ' + cfg.cls;
+    document.getElementById('lvReward').innerText = cfg.reward.toFixed(2);
+    document.getElementById('qText').innerText = cfg.q;
+    document.getElementById('feedbackBox').style.display = 'none';
+
+    const box = document.getElementById('optsBox');
+    box.innerHTML = '';
+    buildOptions(cfg.ans).forEach(val => {
+      const btn = document.createElement('button');
+      btn.className = 'opt';
+      btn.innerText = val;
+      btn.onclick = async () => {
+        const fb = document.getElementById('feedbackBox');
+        fb.style.display = 'block';
+        if (val !== cfg.ans) {
+          fb.style.background = 'rgba(239,68,68,0.16)';
+          fb.style.color = '#fecaca';
+          fb.innerText = '❌ የተሳሳተ መልስ!';
+          return;
+        }
+        state.rewardBirr += cfg.reward;
+        fb.style.background = 'rgba(16,185,129,0.16)';
+        fb.style.color = '#a7f3d0';
+        fb.innerText = `✅ ትክክል! +${cfg.reward.toFixed(2)} ብር`;
+        const nextLv = Math.min(TOTAL_LEVELS, state.level + 1);
+        setTimeout(() => advanceLevel(nextLv), 450);
+      };
+      box.appendChild(btn);
+    });
+  }
+
+  window.jumpToNextTen = () => {
+    const nextTen = Math.min(TOTAL_LEVELS, (Math.floor(state.level / 10) + 1) * 10);
+    if (confirm(`ወደ Lv ${nextTen} (የ10 ሌቭል Ad Gate) መሄድ?`)) advanceLevel(nextTen);
+  };
+
+  window.requestPayout = async () => {
+    const method = document.getElementById('payoutMethod').value;
+    const amt = parseFloat(document.getElementById('payoutAmount').value);
+    if (isNaN(amt) || amt < 50) return alert('ቢያንስ 50 ብር።');
+    if (amt > state.rewardBirr) return alert('በቂ ብር የለም።');
+
+    state.rewardBirr -= amt;
+    await syncPlayerDoc();
+
+    const record = {
+      uid: uid || 'local',
+      name: state.name || 'ተጫዋች',
+      phone: state.phone || '-',
+      method,
+      amount: amt,
+      status: 'pending',
+      createdAt: serverTimestamp()
+    };
+
+    if (firebaseReady && db) {
+      await addDoc(collection(db, 'payouts'), record);
+    } else {
+      payouts.unshift({ id: 'LOC-' + Date.now().toString().slice(-5), ...record });
     }
-    coins -= amount;
-    const ownerCut = Math.round(amount * ADMIN_SHARE);
-    const hostCut = amount - ownerCut;
-    adminCommission += ownerCut;
-    roomGifts += amount;
-    updateUI();
+    renderAll();
+    alert('📩 የክፍያ ጥያቄ ተልኳል።');
+  };
 
-    const chatBox = document.getElementById('chatBox');
-    const msg = document.createElement('div');
-    msg.className = 'chat-msg';
-    msg.innerHTML = `<span>🎁 ስጦታ:</span> ${currentUser} ለ ${receiver} ${amount}🪙 ላከ! (ለአስተናጋጅ: ${hostCut}💎 | ለመድረኩ 40%: ${ownerCut}🪙)`;
-    chatBox.appendChild(msg);
-    chatBox.scrollTop = chatBox.scrollHeight;
-  }
-
-  function receiveDemoGift(amount) {
-    const ownerCut = Math.round(amount * ADMIN_SHARE);
-    const hostCut = amount - ownerCut;
-    beans += hostCut;
-    adminCommission += ownerCut;
-    roomGifts += amount;
-    updateUI();
-    alert(`እንኳን ደስ አለህ! የ${amount}🪙 ስጦታ ደረሰህ።\n• ያንተ ድርሻ (60%): ${hostCut}💎 (${(hostCut / COINS_PER_BIRR).toFixed(2)} ብር)\n• የመድረኩ ድርሻ (40%): ${ownerCut}🪙`);
-  }
-
-  function withdrawMoney() {
-    const amount = parseInt(document.getElementById('withdrawAmount').value);
-    const method = document.getElementById('payMethod').value;
-    const account = document.getElementById('payAccount').value.trim();
-
-    if (!account) {
-      alert('እባክህ ስልክ ቁጥር አስገባ!');
-      return;
+  window.markPaid = async (id) => {
+    const item = payouts.find(p => p.id === id);
+    if (!item) return;
+    item.status = 'paid';
+    if (firebaseReady && db) {
+      await updateDoc(doc(db, 'payouts', id), { status: 'paid' });
     }
-    if (isNaN(amount) || amount < 100) {
-      alert('ቢያንስ 100💎 (10 ብር) ማውጣት አለብህ!');
-      return;
-    }
-    if (amount > beans) {
-      alert('በቂ የሚወጣ ፖይንት (💎) የለህም!');
-      return;
-    }
+    renderPayouts();
+  };
 
-    beans -= amount;
-    updateUI();
-    const birr = (amount / COINS_PER_BIRR).toFixed(2);
-    alert(`ጥያቄህ ተልኳል! ${birr} ብር በ ${method} (${account}) ይላክልሃል።`);
+  function renderPayouts() {
+    const mine = uid ? payouts.filter(p => p.uid === uid) : payouts;
+    document.getElementById('playerRequests').innerHTML = mine.slice(0, 5).map(p =>
+      `<div class="payout-item ${p.status}">
+        <strong>${p.amount.toFixed(2)} ብር</strong> (${p.method}) —
+        <span class="${p.status === 'paid' ? 'tag-paid' : 'tag-pending'}">${p.status.toUpperCase()}</span>
+      </div>`
+    ).join('');
+
+    let pendingSum = 0, paidSum = 0;
+    document.getElementById('adminQueue').innerHTML = payouts.length ? payouts.map(p => {
+      if (p.status === 'paid') paidSum += p.amount; else pendingSum += p.amount;
+      return `<div class="payout-item ${p.status}">
+        <div><strong>${p.name}</strong> (${p.phone}) • ${p.method}</div>
+        <div style="margin:4px 0;">መጠን: <strong style="color:#fbbf24;">${p.amount.toFixed(2)} ብር</strong> •
+        <span class="${p.status === 'paid' ? 'tag-paid' : 'tag-pending'}">${p.status.toUpperCase()}</span></div>
+        ${p.status === 'pending' ? `<button class="btn btn-green" onclick="markPaid('${p.id}')">✅ በስልኬ ከፍያለሁ</button>` : ''}
+      </div>`;
+    }).join('') : '<p style="font-size:12px; color:#94a3b8;">ምንም ጥያቄ የለም።</p>';
+
+    document.getElementById('adminPendingSum').innerText = pendingSum.toFixed(2);
+    document.getElementById('adminPaidSum').innerText = paidSum.toFixed(2);
   }
 
-  function sendMessage() {
-    const input = document.getElementById('chatInput');
-    const text = input.value.trim();
-    if (!text) return;
-    const chatBox = document.getElementById('chatBox');
-    const msg = document.createElement('div');
-    msg.className = 'chat-msg';
-    msg.innerHTML = `<span>${currentUser}:</span> ${text}`;
-    chatBox.appendChild(msg);
-    chatBox.scrollTop = chatBox.scrollHeight;
-    input.value = '';
+  window.resetProgress = async () => {
+    if (!confirm('ዳግም ይጀመር?')) return;
+    state = { ...state, level: 1, rewardBirr: 0, adsWatched: 0, lastAdForLevel: 0 };
+    await syncPlayerDoc();
+    renderAll();
+  };
+
+  function renderAll() {
+    document.getElementById('lvTop').innerText = state.level;
+    document.getElementById('rewardTop').innerText = state.rewardBirr.toFixed(2);
+    document.getElementById('walletBirr').innerText = state.rewardBirr.toFixed(2);
+    document.getElementById('playerLabel').innerText = state.name || 'ተጫዋች';
+    document.getElementById('adsCountLabel').innerText = state.adsWatched;
+    document.getElementById('progressBar').style.width = ((state.level - 1) / TOTAL_LEVELS * 100) + '%';
+    renderLevel();
+    renderPayouts();
   }
 
-  function toggleMic(btn) {
-    micOn = !micOn;
-    btn.innerText = micOn ? '🔇 ማይክ ዝጋ' : '🎤 ማይክ ክፈት';
-    btn.style.background = micOn ? '#00b09b' : '#363654';
-  }
-
-  function likePost(btn) {
-    btn.style.background = '#ff477e';
-    btn.innerText = '❤️ Liked!';
-  }
+  initFirebase();
+  if (state.name && state.phone) showScreen('gameScreen');
+  else renderPayouts();
 </script>
-
 </body>
 </html>
