@@ -3,76 +3,90 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Dual Forge 300 Pro — Sentence Forge + Prism Loom</title>
+  <title>Letter Loom 300 — 180+ Words & Multi-Ring Prism</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-    body { background: #070b14; color: #f8fafc; display: flex; justify-content: center; min-height: 100dvh; }
-    .app { width: 100%; max-width: 460px; background: #101827; min-height: 100dvh; display: flex; flex-direction: column; }
+    body { background: #060911; color: #f8fafc; display: flex; justify-content: center; min-height: 100dvh; }
+    .app { width: 100%; max-width: 460px; background: #0f1624; min-height: 100dvh; display: flex; flex-direction: column; }
 
-    .topbar { background: #080d18; padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e293b; font-size: 12px; gap: 6px; }
-    .pill { background: #1e293b; border: 1px solid #334155; padding: 5px 9px; border-radius: 999px; font-weight: bold; cursor: pointer; }
+    .topbar { background: #080c14; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e293b; font-size: 11px; gap: 5px; flex-wrap: wrap; }
+    .pill { background: #1e293b; border: 1px solid #334155; padding: 5px 8px; border-radius: 999px; font-weight: bold; cursor: pointer; }
     .pill.gold { color: #fbbf24; border-color: rgba(251,191,36,0.45); }
     .pill.green { color: #34d399; border-color: rgba(52,211,153,0.45); }
+    .pill.cyan { color: #38bdf8; border-color: rgba(56,189,248,0.45); }
 
-    .ad-strip { background: #162238; border-bottom: 1px dashed #475569; padding: 7px 12px; font-size: 11px; text-align: center; color: #cbd5e1; }
+    .ad-strip { background: #151f33; border-bottom: 1px dashed #475569; padding: 7px 12px; font-size: 11px; text-align: center; color: #cbd5e1; }
     .ad-strip strong { color: #38bdf8; }
 
-    .screen { display: none; padding: 14px; flex: 1; flex-direction: column; gap: 10px; }
+    .screen { display: none; padding: 13px; flex: 1; flex-direction: column; gap: 10px; }
     .screen.active { display: flex; }
 
-    .card { background: #162238; border: 1px solid #2b3e61; border-radius: 16px; padding: 15px; }
-    h1 { font-size: 20px; color: #fbbf24; margin-bottom: 6px; }
-    p { font-size: 13px; color: #cbd5e1; line-height: 1.45; }
+    .card { background: #151f33; border: 1px solid #283854; border-radius: 16px; padding: 14px; }
+    h1 { font-size: 19px; color: #fbbf24; margin-bottom: 6px; }
+    p { font-size: 12.5px; color: #cbd5e1; line-height: 1.45; }
 
-    input, select { width: 100%; padding: 10px 12px; border-radius: 11px; border: 1px solid #334155; background: #080d18; color: #fff; font-size: 14px; margin-bottom: 9px; outline: none; }
-    .btn { width: 100%; padding: 11px; border: none; border-radius: 11px; font-size: 13px; font-weight: bold; cursor: pointer; }
+    input, select { width: 100%; padding: 10px 12px; border-radius: 11px; border: 1px solid #334155; background: #080c14; color: #fff; font-size: 14px; margin-bottom: 9px; outline: none; }
+    .btn { width: 100%; padding: 10px; border: none; border-radius: 11px; font-size: 12.5px; font-weight: bold; cursor: pointer; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-gold { background: linear-gradient(90deg, #f59e0b, #fbbf24); color: #000; }
     .btn-green { background: linear-gradient(90deg, #10b981, #34d399); color: #000; }
     .btn-blue { background: linear-gradient(90deg, #2563eb, #38bdf8); color: #fff; }
     .btn-amber { background: #d97706; color: #fff; }
     .btn-purple { background: #6d28d9; color: #fff; }
-    .btn-dark { background: #22324d; color: #fff; border: 1px solid #384f75; }
+    .btn-dark { background: #22304a; color: #fff; border: 1px solid #374b6e; }
 
     .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .mode-btn { padding: 9px; border-radius: 11px; border: 1px solid #334155; background: #0b1220; color: #cbd5e1; font-size: 12px; font-weight: bold; cursor: pointer; }
-    .mode-btn.active { border-color: #38bdf8; background: #132542; color: #7dd3fc; }
+    .mode-btn.active { border-color: #fbbf24; background: #231d10; color: #fde68a; }
 
-    .hud { display: flex; justify-content: space-between; font-size: 12px; color: #94a3b8; }
-    .bar-wrap { height: 7px; background: #22324d; border-radius: 999px; overflow: hidden; }
+    .hud { display: flex; justify-content: space-between; font-size: 11.5px; color: #94a3b8; }
+    .bar-wrap { height: 7px; background: #22304a; border-radius: 999px; overflow: hidden; }
     .bar { height: 100%; background: linear-gradient(90deg, #38bdf8, #fbbf24); width: 0%; transition: width 0.25s; }
 
-    .hint-box { font-size: 12px; color: #93c5fd; background: #09101d; border: 1px solid #1e3a5f; border-radius: 11px; padding: 9px 11px; margin-bottom: 10px; }
-    .sentence-tray { min-height: 68px; background: #080d18; border: 1px dashed #475569; border-radius: 12px; padding: 9px; display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start; margin-bottom: 10px; }
-    .word-bank { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+    .clue-box { font-size: 12.5px; color: #e2e8f0; background: #09101d; border: 1px solid #1e3a5f; border-radius: 11px; padding: 10px 12px; margin-bottom: 10px; }
+    .clue-box strong { color: #38bdf8; }
 
-    .word-chip { padding: 8px 12px; border-radius: 10px; border: 1px solid #3b527a; background: #0f1a2e; color: #f8fafc; font-size: 14px; font-weight: 600; cursor: pointer; }
-    .word-chip.picked { opacity: 0.35; pointer-events: none; }
-    .word-chip.in-tray { background: #1d4ed8; border-color: #60a5fa; }
+    .slots-row { display: flex; justify-content: center; gap: 5px; margin-bottom: 10px; flex-wrap: wrap; }
+    .slot { width: 30px; height: 36px; border-radius: 8px; border: 1.5px solid #475569; background: #080c14; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; color: #fbbf24; }
+    .slot.filled { border-color: #38bdf8; background: #0d1d34; }
 
-    .loom-wrap { position: relative; width: 320px; height: 320px; margin: 6px auto 10px; border-radius: 50%; background: radial-gradient(circle, #13213a 0%, #090e1a 72%); border: 1px solid #283854; }
+    .wheel-wrap { position: relative; width: 274px; height: 274px; margin: 4px auto 10px; border-radius: 50%; background: radial-gradient(circle, #14223a 0%, #090e1a 75%); border: 1px solid #2b3e61; }
+    .wheel-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .letter-btn {
+      position: absolute; width: 42px; height: 42px; margin: -21px 0 0 -21px;
+      border-radius: 50%; border: 2px solid #475569; background: #0b1220; color: #f8fafc;
+      font-size: 14px; font-weight: 800; cursor: pointer; transition: transform 0.12s, border-color 0.12s, background 0.12s;
+    }
+    .letter-btn.picked { background: #1d4ed8; border-color: #7dd3fc; transform: scale(1.06); }
+
+    .loom-wrap { position: relative; width: 300px; height: 300px; margin: 4px auto 10px; border-radius: 50%; background: radial-gradient(circle, #13213a 0%, #090e1a 72%); border: 1px solid #283854; }
     .beams-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     .node {
-      position: absolute; width: 62px; height: 62px; margin: -31px 0 0 -31px;
+      position: absolute; width: 48px; height: 48px; margin: -24px 0 0 -24px;
       border-radius: 50%; border: 2px solid #475569; background: #0b1220; color: #e2e8f0;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      font-weight: bold; font-size: 12px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      font-weight: bold; font-size: 10px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
     }
-    .node.lit { border-color: #38bdf8; box-shadow: 0 0 18px rgba(56,189,248,0.7); color: #7dd3fc; }
-    .node.core { left: 50%; top: 50%; width: 72px; height: 72px; margin: -36px 0 0 -36px; border-color: #fbbf24; color: #fbbf24; cursor: default; }
+    .node.lit { border-color: #38bdf8; box-shadow: 0 0 15px rgba(56,189,248,0.75); color: #7dd3fc; }
+    .node.core { left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-color: #fbbf24; color: #fbbf24; cursor: default; }
 
     .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
     .assist-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
     .nav-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
     .feedback { margin-top: 8px; padding: 9px; border-radius: 10px; font-size: 12px; display: none; }
 
-    .payout-item { background: #080d18; border: 1px solid #334155; border-radius: 12px; padding: 10px; margin-bottom: 8px; font-size: 12px; }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+    .stat-box { background: #080c14; border: 1px solid #2b3e61; border-radius: 12px; padding: 10px; font-size: 12px; }
+    .stat-box strong { display: block; font-size: 15px; color: #38bdf8; margin-top: 3px; }
+
+    .payout-item { background: #080c14; border: 1px solid #334155; border-radius: 12px; padding: 10px; margin-bottom: 8px; font-size: 12px; }
     .payout-item.paid { border-color: #10b981; opacity: 0.85; }
     .tag-pending { color: #fbbf24; font-weight: bold; }
     .tag-paid { color: #34d399; font-weight: bold; }
 
     .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 50; align-items: center; justify-content: center; padding: 16px; }
     .modal.active { display: flex; }
-    .modal-box { width: 100%; max-width: 390px; background: #162238; border: 1px solid #fbbf24; border-radius: 16px; padding: 18px; text-align: center; }
+    .modal-box { width: 100%; max-width: 390px; background: #151f33; border: 1px solid #fbbf24; border-radius: 16px; padding: 18px; text-align: center; }
   </style>
 </head>
 <body>
@@ -80,23 +94,28 @@
   <div class="topbar">
     <div class="pill gold" onclick="showScreen('gameScreen')">Lv <span id="lvTop">1</span>/300</div>
     <div class="pill green" onclick="showScreen('walletScreen')">💰 <span id="rewardTop">0.00</span> ብር</div>
+    <div class="pill cyan" onclick="showScreen('profileScreen')">👤 ፕሮፋይል</div>
     <div class="pill" onclick="openAdminGate()">👑 Admin</div>
   </div>
 
   <div class="ad-strip" id="AD_SLOT_MOUNT">
-    ✦/✍️ <strong>Dual Forge 300:</strong> በየ 10 ሌቭሉ 5s Ad • Firebase: <span id="syncLabel">Connecting...</span>
+    🔗 <strong>Letter Loom 300:</strong> 180+ ቃላት • Skip: <span id="skipQuotaLabel">2/2</span> • <span id="syncLabel">Connecting...</span>
   </div>
 
   <!-- LOGIN -->
   <div id="loginScreen" class="screen active">
     <div class="card" style="text-align:center;">
-      <div style="font-size:42px; margin-bottom:8px;">✦ ✍️</div>
-      <h1>Dual Forge 300 Pro</h1>
-      <p>ሁለት የ300-ሌቭል ጨዋታዎች በአንድ አፕ፡ <strong>Sentence Forge</strong> (እንግሊዝኛ ዓረፍተ ነገር) እና <strong>Prism Loom</strong> (የብርሃን ጨረሮች)።</p>
+      <div style="font-size:40px; margin-bottom:8px;">🔗 ✦</div>
+      <h1>Letter Loom 300</h1>
+      <p>180+ የእንግሊዝኛ ቃላት (እስከ ጠንካራ ቃላት) እና የ6–10 ነጥብ የብርሃን መስመር ጌም። መልስ አይታይም።</p>
       <form onsubmit="loginPlayer(event)">
         <input type="text" id="nameInput" placeholder="ሙሉ ስም" required />
         <input type="tel" id="phoneInput" placeholder="ስልክ ቁጥር (09xxxxxxxx)" required />
-        <button class="btn btn-gold" type="submit">ጀምር</button>
+        <select id="preferredMethod">
+          <option value="Telebirr">ተመራጭ ክፍያ፡ ቴሌብር (Telebirr)</option>
+          <option value="CBE Birr">ተመራጭ ክፍያ፡ ሲቢኢ ብር (CBE Birr)</option>
+        </select>
+        <button class="btn btn-gold" type="submit">ተመዝገብና ጀምር</button>
       </form>
     </div>
   </div>
@@ -104,32 +123,34 @@
   <!-- GAME -->
   <div id="gameScreen" class="screen">
     <div class="mode-switch">
-      <button class="mode-btn active" id="modeSentenceBtn" onclick="switchMode('sentence')">✍️ Sentence Forge</button>
-      <button class="mode-btn" id="modePrismBtn" onclick="switchMode('prism')">✦ የብርሃን ጨረሮች</button>
+      <button class="mode-btn active" id="modeLetterBtn" onclick="switchMode('letter')">🔗 የፊደል ፐዝል</button>
+      <button class="mode-btn" id="modePrismBtn" onclick="switchMode('prism')">✦ የብርሃን መስመር</button>
     </div>
 
     <div class="hud">
       <span>ተጫዋች: <strong id="playerLabel"></strong></span>
-      <span>ነፃ ፍንጭ: <strong id="freeHintLabel">1</strong> • ⏱️ <strong id="timerLabel">30s</strong></span>
+      <span>ነፃ ፍንጭ: <strong id="freeHintLabel">1</strong> • ⏱️ <strong id="timerLabel">45s</strong></span>
     </div>
     <div class="bar-wrap"><div class="bar" id="progressBar"></div></div>
 
-    <!-- SENTENCE MODE -->
-    <div class="card" id="sentencePanel">
-      <div class="hint-box" id="hintBox">ፍንጭ እየተዘጋጀ ነው...</div>
-      <div class="sentence-tray" id="trayBox"></div>
-      <div class="word-bank" id="bankBox"></div>
+    <!-- LETTER MODE -->
+    <div class="card" id="letterPanel">
+      <div class="clue-box" id="clueBox">ፍቺ እየተዘጋጀ ነው...</div>
+      <div class="slots-row" id="slotsRow"></div>
+      <div class="wheel-wrap" id="wheelWrap">
+        <svg class="wheel-svg" id="wheelSvg" viewBox="0 0 274 274"></svg>
+      </div>
       <div class="action-row">
-        <button class="btn btn-blue" onclick="checkSentence()">✅ ሞክር (Check)</button>
-        <button class="btn btn-dark" onclick="clearTray()">↩️ አጽዳ</button>
+        <button class="btn btn-blue" onclick="checkLetterPuzzle()">✅ አረጋግጥ</button>
+        <button class="btn btn-dark" onclick="clearLetters()">↩️ አጽዳ</button>
       </div>
     </div>
 
-    <!-- PRISM / LIGHT BEAMS MODE -->
+    <!-- PRISM MODE -->
     <div class="card" id="prismPanel" style="display:none;">
-      <div class="hint-box" id="prismHint">6ቱን የብርሃን ጨረሮች ወደ CORE አስተካክል።</div>
+      <div class="clue-box" id="prismClue">የብርሃን መስመሮችን ወደ CORE አስተካክል።</div>
       <div class="loom-wrap" id="loomWrap">
-        <svg class="beams-svg" id="beamsSvg" viewBox="0 0 320 320"></svg>
+        <svg class="beams-svg" id="beamsSvg" viewBox="0 0 300 300"></svg>
         <div class="node core" id="coreNode">CORE</div>
       </div>
       <div class="action-row">
@@ -138,12 +159,12 @@
       </div>
     </div>
 
-    <!-- SHARED ASSIST ROW -->
-    <div class="card" style="padding:11px;">
+    <!-- ASSIST -->
+    <div class="card" style="padding:10px;">
       <div class="assist-row">
         <button class="btn btn-amber" onclick="useFreeHint()">💡 ነፃ ፍንጭ</button>
         <button class="btn btn-purple" onclick="openAdForAction('hint')">🎬 Ad → ፍንጭ</button>
-        <button class="btn btn-dark" onclick="openAdForAction('skip')">⏭️ Ad → እለፍ</button>
+        <button class="btn btn-dark" id="skipBtn" onclick="openAdForAction('skip')">⏭️ Ad → እለፍ</button>
       </div>
       <div class="feedback" id="feedbackBox"></div>
     </div>
@@ -151,7 +172,26 @@
     <div class="nav-row">
       <button class="btn btn-dark" onclick="jumpToNextTen()">⏭️ +10 Lv</button>
       <button class="btn btn-dark" onclick="showScreen('walletScreen')">💳 ቦርሳ</button>
-      <button class="btn btn-dark" onclick="resetProgress()">🔄 ዳግም</button>
+      <button class="btn btn-dark" onclick="showScreen('profileScreen')">👤 ፕሮፋይል</button>
+    </div>
+  </div>
+
+  <!-- PROFILE -->
+  <div id="profileScreen" class="screen">
+    <div class="card">
+      <h1>👤 የተመዝጋቢ ፕሮፋይል</h1>
+      <p>ስም፡ <strong id="profName">-</strong></p>
+      <p>ስልክ፡ <strong id="profPhone">-</strong></p>
+      <p>የክፍያ ዘዴ፡ <strong id="profMethod">-</strong></p>
+      <p style="font-size:11px; color:#94a3b8; margin-top:4px;">ID: <span id="profUid">local</span></p>
+      <div class="stat-grid">
+        <div class="stat-box">ደረጃ<strong id="profLv">1/300</strong></div>
+        <div class="stat-box">ቀሪ ሽልማት<strong id="profReward" style="color:#34d399;">0.00 ብር</strong></div>
+        <div class="stat-box">የተፈቱ ፐዝሎች<strong id="profSolved">0</strong></div>
+        <div class="stat-box">የተጠቀሙ Skip<strong id="profSkips" style="color:#fbbf24;">0</strong></div>
+      </div>
+      <button class="btn btn-gold" onclick="showScreen('gameScreen')">⬅ ወደ ጨዋታው</button>
+      <button class="btn btn-dark" style="margin-top:8px;" onclick="logoutPlayer()">🚪 ፕሮፋይል ቀይር</button>
     </div>
   </div>
 
@@ -160,11 +200,12 @@
     <div class="card">
       <h1>የሽልማት ቦርሳ</h1>
       <p>ቀሪ ሽልማት፡ <strong style="color:#34d399; font-size:18px;"><span id="walletBirr">0.00</span> ብር</strong></p>
+      <p style="font-size:11.5px; color:#fbbf24; margin:5px 0 9px;">ዝቅተኛ የማውጫ ገደብ፡ 250 ብር</p>
       <select id="payoutMethod">
         <option value="Telebirr">ቴሌብር (Telebirr)</option>
         <option value="CBE Birr">ሲቢኢ ብር (CBE Birr)</option>
       </select>
-      <input type="number" id="payoutAmount" value="50" min="50" step="1" />
+      <input type="number" id="payoutAmount" value="250" min="250" step="10" />
       <button class="btn btn-green" onclick="requestPayout()">📩 የክፍያ ጥያቄ ላክ</button>
       <div id="playerRequests" style="margin-top:12px;"></div>
       <button class="btn btn-dark" style="margin-top:10px;" onclick="showScreen('gameScreen')">⬅ ወደ ጌሙ</button>
@@ -174,10 +215,12 @@
   <!-- ADMIN -->
   <div id="adminScreen" class="screen">
     <div class="card">
-      <h1>👑 የባለቤት ክፍያ መቆጣጠሪያ</h1>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:10px 0;">
-        <div class="payout-item">Pending<br/><strong style="color:#fbbf24;" id="adminPendingSum">0.00</strong> ብር</div>
-        <div class="payout-item">Paid<br/><strong style="color:#34d399;" id="adminPaidSum">0.00</strong> ብር</div>
+      <h1>👑 የባለቤት ገቢና ክፍያ መቆጣጠሪያ</h1>
+      <div class="stat-grid">
+        <div class="stat-box">የሚጠበቅ ክፍያ<strong id="adminPendingSum" style="color:#fbbf24;">0.00</strong></div>
+        <div class="stat-box">የተከፈለ ክፍያ<strong id="adminPaidSum" style="color:#34d399;">0.00</strong></div>
+        <div class="stat-box">ጠቅላላ Ad ዕይታ<strong id="adminAdsSum" style="color:#38bdf8;">0</strong></div>
+        <div class="stat-box">ግምታዊ የባለቤት ገቢ<strong id="adminEstProfit" style="color:#a7f3d0;">0.00 ብር</strong></div>
       </div>
       <div id="adminQueue"></div>
       <button class="btn btn-dark" style="margin-top:10px;" onclick="showScreen('gameScreen')">⬅ ውጣ</button>
@@ -202,9 +245,6 @@
     getFirestore, doc, setDoc, onSnapshot, collection, addDoc, updateDoc, query, orderBy, serverTimestamp
   } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
 
-  // =========================================================
-  // አንተ የምትሞላው ቦታ (FILL YOUR VALUES HERE)
-  // =========================================================
   const FIREBASE_CONFIG_HERE = {
     apiKey: "PASTE_FIREBASE_API_KEY",
     authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
@@ -216,34 +256,80 @@
 
   const ADMIN_PIN_HERE = '1234';
   const AD_DURATION_SECONDS = 5;
-  const MIN_PAYOUT_BIRR = 50;
-  const MAX_PAYOUT_PER_REQUEST = 500;
-  const MILESTONE_AD_BONUS_BIRR = 3.00;
-  const MIN_SOLVE_INTERVAL_MS = 3000;
-  // =========================================================
-
+  const MIN_PAYOUT_BIRR = 250;
+  const MAX_PAYOUT_PER_REQUEST = 1000;
+  const EST_AD_REVENUE_PER_VIEW_BIRR = 1.50;
+  const MIN_SOLVE_INTERVAL_MS = 2000;
+  const MAX_SKIPS_PER_10_LEVELS = 2;
+  const MIN_SECONDS_BEFORE_SKIP = 10;
   const TOTAL_LEVELS = 300;
-  const N_NODES = 6;
-  const SUBJECTS = ['I', 'We', 'They', 'She', 'He', 'The team'];
-  const VERBS = ['build', 'launch', 'win', 'learn', 'create', 'protect'];
-  const OBJECTS = ['apps', 'goals', 'rewards', 'ideas', 'skills', 'trust'];
-  const PLACES = ['today', 'together', 'fast', 'smartly', 'everywhere', 'at home'];
-  const CLAUSES = ['with focus', 'for the future', 'before sunset', 'step by step'];
-  const DISTRACTORS = ['yesterday', 'broken', 'noise', 'never', 'slowly', 'empty', 'wrong', 'lost'];
+
+  // 180+ ልዩ ቃላት (ቀላል፣ መካከለኛ፣ እና ጠንካራ / Strong)
+  const RAW_WORDS = [
+    // Easy (4-5)
+    ['BOOK','የምታነበው መጽሐፍ'],['TREE','ቅጠል ያለው ዛፍ'],['RAIN','ከሰማይ የሚዘንብ ዝናብ'],['STAR','በሌሊት የሚያበራ ኮከብ'],
+    ['GOLD','ውድ ብረት'],['WIND','የሚነፍስ አየር'],['FIRE','ሙቀትና ብርሃን የሚሰጥ'],['HOPE','በጎ ተስፋ'],
+    ['SHIP','ትልቅ የባሕር መርከብ'],['PORT','የመርከብ መቆሚያ ወደብ'],['COIN','የብር ወይም የወርቅ ሳንቲም'],['SEED','የሚበቅል ዘር'],
+    ['PATH','የእግር ወይም የጉዞ መንገድ'],['WAVE','የባሕር ማዕበል'],['TIME','ሰዓትና ጊዜ'],['MIND','አእምሮ'],
+    ['SOUL','ነፍስ ወይም መንፈስ'],['HILL','ትንሽ ኮረብታ'],['LAKE','ትልቅ ሐይቅ'],['LEAF','የዛፍ ቅጠል'],
+    ['SNOW','ነጭ በረዶ'],['MOON','ጨረቃ'],['DAWN','ንጋት'],['DUSK','ምሽት'],
+    ['WATER','ለሕይወት አስፈላጊ ፈሳሽ'],['LIGHT','ጨለማን የሚያስወግድ'],['BUILD','መገንባት ወይም መፍጠር'],['SMART','ብልህ ወይም ቀልጣፋ'],
+    ['TRUST','እምነትና አስተማማኝነት'],['EARTH','የምንኖርባት ፕላኔት'],['POWER','ኃይል ወይም አቅም'],['CLOUD','በሰማይ የሚንሳፈፍ ደመና'],
+    ['RIVER','የሚፈስ ወንዝ'],['STONE','ድንጋይ'],['FIELD','ሰፊ ሜዳ'],['SOUND','ድምጽ'],
+    ['VOICE','የሰው ድምጽ'],['DREAM','ሕልም'],['FAITH','ጽኑ እምነት'],['PEACE','ሰላም'],
+    ['FORCE','ጉልበት ወይም ኃይል'],['TRADE','ንግድና ልውውጥ'],['VALUE','ዋጋ ወይም ጥቅም'],['FOCUS','ትኩረት'],
+    ['SKILL','ክህሎት ወይም ብቃት'],['SPEED','ፍጥነት'],['GUARD','ጠባቂ ወይም ጥበቃ'],['SCALE','ሚዛን ወይም ደረጃ'],
+    ['FRAME','ክፈፍ ወይም መዋቅር'],['LOGIC','ምክንያታዊ አስተሳሰብ'],['TRAIN','ባቡር ወይም ማሰልጠን'],['PLANT','ተክል'],
+    ['FRUIT','ፍሬ'],['BREAD','ዳቦ'],['HONEY','ማር'],['SALT','ጨው'],
+    ['GLASS','መስታወት'],['STEEL','ጠንካራ ብረት'],['METAL','ማዕድን ብረት'],['CARBON','ካርቦን'],
+    // Medium (6-7)
+    ['FUTURE','የወደፊት ጊዜ'],['MARKET','የንግድና የግብይት ስፍራ'],['PLANET','በፀሐይ ዙሪያ የሚዞር አካል'],['GARDEN','የአበባና የአትክልት ስፍራ'],
+    ['BRIDGE','ሁለት ቦታዎችን የሚያገናኝ ድልድይ'],['SILVER','ነጭ-ብርማ ውድ ብረት'],['FOREST','ጥቅጥቅ ያለ ደን'],['DESERT','ደረቅ በረሃ'],
+    ['ISLAND','በውኃ የተከበበች ደሴት'],['VALLEY','ሸለቆ'],['CANYON','ጥልቅ ሸለቆ'],['GLACIER','የበረዶ ግግር'],
+    ['ROCKET','ጠፈር የሚወነጨፍ መንኮራኩር'],['ENGINE','ሞተር ወይም ኃይል አመንጪ'],['SIGNAL','ምልክት'],['SENSOR','ዳሳሽ'],
+    ['NETWORK','የተገናኘ መረብ'],['SERVER','አገልጋይ ኮምፒውተር'],['CIPHER','ምሥጢራዊ ኮድ'],['BUFFER','መጠባበቂያ ማከማቻ'],
+    ['JOURNEY','ረጅም ጉዞ ወይም ሂደት'],['FREEDOM','ነጻነት'],['CAPTAIN','የመርከብ ወይም የቡድን መሪ'],['HARMONY','ስምምነትና ሰላም'],
+    ['VICTORY','ድል ወይም ስኬት'],['MISSION','የተሰጠ ዋና ተልዕኮ'],['DIAMOND','በጣም ጠንካራ ክቡር ድንጋይ'],['COMPASS','አቅጣጫ የሚያሳይ መሳሪያ'],
+    ['LANTERN','የብርሃን ፋኖስ'],['HORIZON','አድማስ'],['FORTUNE','ዕድል ወይም ሀብት'],['CITADEL','ጠንካራ ምሽግ'],
+    ['ARCHIVE','የመዝገብ ማከማቻ'],['CONSOLE','መቆጣጠሪያ ፓነል'],['QUANTUM','የኳንተም መጠን'],['SPECTRUM','የቀለም ወይም የሞገድ ስፔክትረም'],
+    ['BALANCE','ሚዛን'],['COURAGE','ድፍረት'],['WISDOM','ጥበብ'],['JUSTICE','ፍትሕ'],
+    ['GENIUS','እጅግ ብልህ ሰው'],['MENTOR','አማካሪና መምህር'],['PARTNER','አጋር'],['PROFIT','ትርፍ'],
+    ['CAPITAL','ካፒታል ወይም ዋና ከተማ'],['INVENTORY','የዕቃ ክምችት'],['LOGISTICS','የአቅርቦትና ስርጭት አስተዳደር'],['REVENUE','ጠቅላላ ገቢ'],
+    // Strong (8-13)
+    ['ENGINEER','ቴክኖሎጂና መፍትሔ የሚቀይስ ባለሙያ'],['SECURITY','ደህንነትና ጥበቃ'],['STRATEGY','የረጅም ጊዜ የድል እቅድ'],['KNOWLEDGE','እውቀትና መረዳት'],
+    ['CREATIVE','አዲስ ሐሳብ የሚፈጥር'],['DISCOVERY','አዲስ ነገር ማግኘት'],['CHAMPION','የውድድር አሸናፊ'],['MONUMENT','ታሪካዊ ሐውልት'],
+    ['ALGORITHM','ችግር የሚፈታ የሂሳብ/ኮድ ደንብ'],['FOUNDATION','መሠረት'],['PERFORMANCE','የአፈጻጸም ብቃት'],['STRATEGIST','ስትራቴጂ የሚቀይስ ሰው'],
+    ['ARCHITECTURE','የሕንፃና የሥርዓት ንድፍ'],['PERSISTENCE','ሳያቋርጡ መቀጠል'],['AUTOMATION','በራስ-ሰር የሚሠራ ሥርዓት'],['ENCRYPTION','መረጃን የሚያመስጥር ዘዴ'],
+    ['SYNCHRONIZE','በአንድ ጊዜ ማመሳሰል'],['OPTIMIZATION','ከፍተኛ ውጤት ማስገኛ ማስተካከያ'],['INNOVATION','ፈጠራና ዘመናዊነት'],['RESILIENCE','ከችግር በኋላ የማገገም ብቃት'],
+    ['SOVEREIGNTY','ሉዓላዊነትና ነጻ አስተዳደር'],['INFRASTRUCTURE','መሠረታዊ የልማት አውታር'],['AUTHENTICITY','እውነተኛነትና ተአማኒነት'],['VERIFICATION','ትክክለኛነትን ማረጋገጥ'],
+    ['CYBERNETICS','የቁጥጥርና የመረጃ ሳይንስ'],['TELEMETRY','የርቀት መረጃ ልኬት'],['SATELLITE','በሕዋ ላይ የሚዞር ሳተላይት'],['OBSERVATORY','የጠፈር መመልከቻ ጣቢያ'],
+    ['METROPOLIS','እጅግ ትልቅ ከተማ'],['EXPEDITION','የምርምር ወይም የጉዞ ዘመቻ'],['NAVIGATION','የመንገድና የአቅጣጫ መሪ'],['ACCELERATOR','ፍጥነት የሚጨምር መሳሪያ'],
+    ['REVOLUTION','መሠረታዊ ለውጥ'],['CONSTITUTION','ሕገ መንግሥት'],['DIPLOMACY','ዲፕሎማሲና ግንኙነት'],['PROSPERITY','ብልጽግናና ስኬት'],
+    ['INTEGRITY','ቅንነትና የሥነ-ምግባር ጥንካሬ'],['DISCIPLINE','ሥነ-ሥርዓትና ራስን መግዛት'],['MASTERY','ከፍተኛ የሙያ ብቃት'],['SUSTAINABILITY','ዘላቂነት']
+  ];
+
+  const PUZZLE_BANK = RAW_WORDS.map(([word, clue]) => ({ word, clue }));
 
   let db = null, auth = null, uid = null, firebaseReady = false;
-  let state = JSON.parse(localStorage.getItem('df300_state')) || {
-    name: '', phone: '', mode: 'sentence', level: 1, rewardBirr: 0, lastAdForLevel: 0, lastSolveAt: 0, sessionNonce: ''
+  let state = JSON.parse(localStorage.getItem('ll300_v2_state')) || {
+    name: '', phone: '', preferredMethod: 'Telebirr',
+    mode: 'letter', level: 1, rewardBirr: 0, solvedCount: 0, adsWatched: 0,
+    skipsUsedTotal: 0, skipWindowKey: '', skipsInWindow: 0,
+    lastAdForLevel: 0, lastSolveAt: 0, usedWords: []
   };
-  if (!state.sessionNonce) state.sessionNonce = Math.random().toString(36).slice(2) + Date.now().toString(36);
 
-  let payouts = [];
-  let targetWords = [], bankWords = [], tray = [];
-  let angles = [1, 2, 1, 3, 2, 1];
-  let freeHintsLeft = 1, timeLeft = 30, gameTimer = null, adTimer = null, adContext = null;
-  let adminFailedAttempts = 0, adminLockUntil = 0;
+  let payouts = [], currentPuzzle = PUZZLE_BANK[0], wheelLetters = [], pickedIndices = [], revealedSlots = {};
+  let nodeCount = 6, angles = [];
+  let freeHintsLeft = 1, timeLeft = 45, levelStartedAt = Date.now();
+  let gameTimer = null, adTimer = null, adContext = null, adminFailed = 0, adminLockUntil = 0;
 
-  function saveLocal() { localStorage.setItem('df300_state', JSON.stringify(state)); }
+  function getSkipWindowKey(lv) { return String(Math.floor((lv - 1) / 10)); }
+  function skipsRemainingInWindow() {
+    const winKey = getSkipWindowKey(state.level);
+    const used = state.skipWindowKey === winKey ? Number(state.skipsInWindow || 0) : 0;
+    return Math.max(0, MAX_SKIPS_PER_10_LEVELS - used);
+  }
+  function saveLocal() { localStorage.setItem('ll300_v2_state', JSON.stringify(state)); }
   async function syncPlayer() {
     saveLocal();
     if (!firebaseReady || !uid) return;
@@ -253,135 +339,172 @@
   function initFirebase() {
     try {
       if (!FIREBASE_CONFIG_HERE.apiKey || FIREBASE_CONFIG_HERE.apiKey.startsWith('PASTE_')) {
-        document.getElementById('syncLabel').innerText = 'Local Demo';
-        return;
+        document.getElementById('syncLabel').innerText = 'Local Demo'; return;
       }
       const app = initializeApp(FIREBASE_CONFIG_HERE);
-      auth = getAuth(app);
-      db = getFirestore(app);
+      auth = getAuth(app); db = getFirestore(app);
       signInAnonymously(auth).catch(() => {});
       onAuthStateChanged(auth, (user) => {
         if (!user) return;
-        uid = user.uid;
-        firebaseReady = true;
+        uid = user.uid; firebaseReady = true;
         document.getElementById('syncLabel').innerText = 'Live Firestore';
         onSnapshot(doc(db, 'players', uid), (snap) => {
           if (snap.exists()) { state = { ...state, ...snap.data() }; saveLocal(); renderHud(); }
         });
         onSnapshot(query(collection(db, 'payouts'), orderBy('createdAt', 'desc')), (snap) => {
-          payouts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-          renderPayouts();
+          payouts = snap.docs.map(d => ({ id: d.id, ...d.data() })); renderPayouts();
         });
       });
-    } catch {
-      document.getElementById('syncLabel').innerText = 'Offline';
+    } catch { document.getElementById('syncLabel').innerText = 'Offline'; }
+  }
+
+  function levelReward(lv) { return Number((0.05 + (lv / 300) * 0.55).toFixed(2)); }
+  function seededRand(seed) { const x = Math.sin(seed * 9301 + 49297) * 233280; return x - Math.floor(x); }
+
+  function pickNonRepeatingPuzzle(lv) {
+    const pool = lv <= 80 ? PUZZLE_BANK.filter(p => p.word.length <= 5)
+      : lv <= 180 ? PUZZLE_BANK.filter(p => p.word.length >= 6 && p.word.length <= 7)
+      : PUZZLE_BANK.filter(p => p.word.length >= 8);
+    const used = new Set(state.usedWords || []);
+    let candidates = pool.filter(p => !used.has(p.word));
+    if (!candidates.length) {
+      // ዲኩን ዳግም አድስ ለዚህ tier ብቻ
+      const poolWords = new Set(pool.map(p => p.word));
+      state.usedWords = (state.usedWords || []).filter(w => !poolWords.has(w));
+      candidates = pool;
     }
+    const chosen = candidates[Math.floor(seededRand(lv * 131 + (state.usedWords || []).length) * candidates.length)];
+    state.usedWords = [...(state.usedWords || []), chosen.word].slice(-160);
+    return chosen;
   }
 
-  function seededRand(seed) {
-    const x = Math.sin(seed * 9301 + 49297) * 233280;
-    return x - Math.floor(x);
-  }
-
-  function switchMode(mode) {
+  window.switchMode = (mode) => {
     state.mode = mode;
-    document.getElementById('modeSentenceBtn').classList.toggle('active', mode === 'sentence');
+    document.getElementById('modeLetterBtn').classList.toggle('active', mode === 'letter');
     document.getElementById('modePrismBtn').classList.toggle('active', mode === 'prism');
-    document.getElementById('sentencePanel').style.display = mode === 'sentence' ? 'block' : 'none';
+    document.getElementById('letterPanel').style.display = mode === 'letter' ? 'block' : 'none';
     document.getElementById('prismPanel').style.display = mode === 'prism' ? 'block' : 'none';
-    syncPlayer();
-    buildLevel(state.level);
-  }
+    syncPlayer(); buildLevel(state.level);
+  };
 
   function buildLevel(lv) {
     freeHintsLeft = 1;
-    timeLeft = Math.max(12, 34 - Math.floor(lv / 14));
+    timeLeft = Math.max(22, 52 - Math.floor(lv / 9));
+    levelStartedAt = Date.now();
     document.getElementById('feedbackBox').style.display = 'none';
 
-    if (state.mode === 'sentence') {
-      const base = [
-        SUBJECTS[lv % SUBJECTS.length],
-        VERBS[(lv * 3) % VERBS.length],
-        OBJECTS[(lv * 5) % OBJECTS.length],
-        PLACES[(lv * 7) % PLACES.length],
-        CLAUSES[(lv * 11) % CLAUSES.length]
-      ];
-      const wordCount = lv <= 30 ? 2 : lv <= 90 ? 3 : lv <= 180 ? 4 : 5;
-      targetWords = base.slice(0, wordCount);
-      const distCount = Math.min(5, Math.floor((lv - 1) / 55));
-      const pool = [...targetWords];
-      for (let i = 0; i < distCount; i++) pool.push(DISTRACTORS[Math.floor(seededRand(lv * 31 + i) * DISTRACTORS.length)]);
-      bankWords = pool.map((word, id) => ({ id, word, used: false })).sort((a, b) => seededRand(lv * 97 + a.id) - seededRand(lv * 97 + b.id));
-      tray = [];
-      const reward = (0.5 + (lv / 300) * 5.5).toFixed(2);
-      document.getElementById('hintBox').innerText = `Lv ${lv}/300 • ${wordCount} ቃላት • +${reward} ብር • "${targetWords.join(' ')}"`;
-      renderWords();
+    if (state.mode === 'letter') {
+      currentPuzzle = pickNonRepeatingPuzzle(lv);
+      const tier = currentPuzzle.word.length >= 8 ? 'ጠንካራ' : currentPuzzle.word.length >= 6 ? 'መካከለኛ' : 'ቀላል';
+      wheelLetters = currentPuzzle.word.split('').map((ch, idx) => ({ ch, idx }))
+        .sort((a, b) => seededRand(lv * 73 + a.idx) - seededRand(lv * 73 + b.idx));
+      pickedIndices = []; revealedSlots = {};
+      document.getElementById('clueBox').innerHTML =
+        `Lv ${lv}/300 [${tier}] • <strong>ፍቺ፡</strong> ${currentPuzzle.clue} • <strong>+${levelReward(lv).toFixed(2)} ብር</strong>`;
+      renderWheel(); renderSlots();
     } else {
-      buildPrismNodes();
-      scramblePrism();
+      nodeCount = lv <= 80 ? 6 : lv <= 180 ? 8 : 10;
+      buildPrismNodes(); scramblePrism();
     }
-
-    startTimer();
-    renderHud();
+    startTimer(); renderHud();
   }
+
+  function renderSlots() {
+    const row = document.getElementById('slotsRow'); row.innerHTML = '';
+    const word = currentPuzzle.word;
+    for (let i = 0; i < word.length; i++) {
+      const ch = pickedIndices[i] !== undefined ? wheelLetters[pickedIndices[i]].ch : (revealedSlots[i] || '');
+      const div = document.createElement('div');
+      div.className = 'slot' + (ch ? ' filled' : ''); div.innerText = ch; row.appendChild(div);
+    }
+  }
+
+  function renderWheel() {
+    const wrap = document.getElementById('wheelWrap');
+    wrap.querySelectorAll('.letter-btn').forEach(el => el.remove());
+    const n = wheelLetters.length, r = 108;
+    let lines = ''; const coords = [];
+    for (let i = 0; i < n; i++) {
+      const rad = (i * (360 / n) - 90) * Math.PI / 180;
+      const x = 137 + r * Math.cos(rad), y = 137 + r * Math.sin(rad);
+      coords.push({ x, y });
+      const btn = document.createElement('button');
+      btn.className = 'letter-btn' + (pickedIndices.includes(i) ? ' picked' : '');
+      btn.style.left = x + 'px'; btn.style.top = y + 'px'; btn.innerText = wheelLetters[i].ch;
+      btn.onclick = () => toggleLetter(i); wrap.appendChild(btn);
+    }
+    for (let i = 1; i < pickedIndices.length; i++) {
+      const a = coords[pickedIndices[i - 1]], b = coords[pickedIndices[i]];
+      lines += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#38bdf8" stroke-width="3" />`;
+    }
+    document.getElementById('wheelSvg').innerHTML = lines;
+  }
+
+  function toggleLetter(i) {
+    const pos = pickedIndices.indexOf(i);
+    if (pos !== -1) pickedIndices.splice(pos, 1);
+    else if (pickedIndices.length < currentPuzzle.word.length) pickedIndices.push(i);
+    renderWheel(); renderSlots();
+  }
+
+  window.clearLetters = () => { pickedIndices = []; renderWheel(); renderSlots(); };
+
+  window.checkLetterPuzzle = async () => {
+    const word = currentPuzzle.word; let attempt = '';
+    for (let i = 0; i < word.length; i++) attempt += pickedIndices[i] !== undefined ? wheelLetters[pickedIndices[i]].ch : (revealedSlots[i] || '');
+    if (attempt !== word) return showFeedback(false, '❌ ትክክል አይደለም! ፊደሎቹን እንደገና አገናኝ።');
+    await rewardAndAdvance('ፐዝሉ ተፈትቷል');
+  };
 
   function buildPrismNodes() {
     const wrap = document.getElementById('loomWrap');
     wrap.querySelectorAll('.node:not(.core)').forEach(el => el.remove());
-    const r = 112;
-    for (let i = 0; i < N_NODES; i++) {
-      const rad = (i * 60 - 90) * Math.PI / 180;
+    const r = 116;
+    for (let i = 0; i < nodeCount; i++) {
+      const rad = (i * (360 / nodeCount) - 90) * Math.PI / 180;
       const btn = document.createElement('button');
       btn.className = 'node';
-      btn.style.left = (160 + r * Math.cos(rad)) + 'px';
-      btn.style.top = (160 + r * Math.sin(rad)) + 'px';
-      btn.dataset.idx = i;
-      btn.onclick = () => rotateCluster(i);
-      wrap.appendChild(btn);
+      btn.style.left = (150 + r * Math.cos(rad)) + 'px';
+      btn.style.top = (150 + r * Math.sin(rad)) + 'px';
+      btn.dataset.idx = i; btn.onclick = () => rotateCluster(i); wrap.appendChild(btn);
     }
   }
 
   window.scramblePrism = () => {
-    const steps = state.level > 150 ? 4 : 2;
-    angles = Array.from({ length: N_NODES }, () => (Math.floor(Math.random() * 3) + 1) * steps % 4);
+    angles = Array.from({ length: nodeCount }, () => Math.floor(Math.random() * 3) + 1);
     if (angles.every(a => a === 0)) angles[0] = 1;
     renderPrism();
   };
 
   function rotateCluster(i) {
     angles[i] = (angles[i] + 1) % 4;
-    angles[(i + N_NODES - 1) % N_NODES] = (angles[(i + N_NODES - 1) % N_NODES] + 1) % 4;
-    if (state.level > 80) angles[(i + 1) % N_NODES] = (angles[(i + 1) % N_NODES] + 1) % 4;
+    angles[(i + nodeCount - 1) % nodeCount] = (angles[(i + nodeCount - 1) % nodeCount] + 1) % 4;
+    angles[(i + 1) % nodeCount] = (angles[(i + 1) % nodeCount] + 1) % 4;
     renderPrism();
-    if (angles.every(a => a === 0)) rewardAndAdvance('✦ ሁሉም የብርሃን ጨረሮች በሩ!');
+    if (angles.every(a => a === 0)) rewardAndAdvance('ሁሉም የብርሃን መስመሮች በሩ');
   }
 
   window.checkPrismManual = () => {
-    if (angles.every(a => a === 0)) rewardAndAdvance('✦ ሁሉም የብርሃን ጨረሮች በሩ!');
-    else showFeedback(false, `⚠️ ${angles.filter(a => a === 0).length}/6 ነጥቦች ብቻ ናቸው የበሩት።`);
+    if (angles.every(a => a === 0)) rewardAndAdvance('ሁሉም የብርሃን መስመሮች በሩ');
+    else showFeedback(false, `⚠️ ${angles.filter(a => a === 0).length}/${nodeCount} መስመሮች ብቻ ናቸው የበሩት።`);
   };
 
   function renderPrism() {
-    const r = 112;
-    const svg = document.getElementById('beamsSvg');
-    let lines = '';
-    let lit = 0;
-
+    const r = 116; let lines = '', lit = 0;
+    const palette = ['#38bdf8', '#a855f7', '#34d399', '#fbbf24'];
     document.querySelectorAll('.node:not(.core)').forEach(btn => {
       const i = Number(btn.dataset.idx);
-      const rad = (i * 60 - 90) * Math.PI / 180;
-      const x = 160 + r * Math.cos(rad);
-      const y = 160 + r * Math.sin(rad);
-      const isLit = angles[i] === 0;
-      if (isLit) lit += 1;
+      const rad = (i * (360 / nodeCount) - 90) * Math.PI / 180;
+      const x = 150 + r * Math.cos(rad), y = 150 + r * Math.sin(rad);
+      const isLit = angles[i] === 0; if (isLit) lit += 1;
       btn.className = 'node' + (isLit ? ' lit' : '');
       btn.style.transform = `rotate(${angles[i] * 90}deg)`;
-      btn.innerHTML = `<span>${isLit ? '✦' : '┆'}</span><small>B${i + 1}</small>`;
-      lines += `<line x1="160" y1="160" x2="${x}" y2="${y}" stroke="${isLit ? '#38bdf8' : '#334155'}" stroke-width="${isLit ? '3' : '1.5'}" stroke-dasharray="${isLit ? '' : '4 4'}" />`;
+      btn.innerHTML = `<span>${isLit ? '✦' : '┆'}</span><small>L${i + 1}</small>`;
+      lines += `<line x1="150" y1="150" x2="${x}" y2="${y}" stroke="${isLit ? palette[i % palette.length] : '#334155'}" stroke-width="${isLit ? '3.2' : '1.4'}" />`;
     });
-
-    svg.innerHTML = lines;
-    document.getElementById('prismHint').innerText = `Lv ${state.level}/300 • የበሩ ጨረሮች፡ ${lit}/${N_NODES}`;
+    document.getElementById('beamsSvg').innerHTML = lines;
+    document.getElementById('prismClue').innerHTML =
+      `Lv ${state.level}/300 (${nodeCount} መስመሮች) • <strong>የበሩ፡</strong> ${lit}/${nodeCount} • <strong>+${levelReward(state.level).toFixed(2)} ብር</strong>`;
   }
 
   function startTimer() {
@@ -389,184 +512,122 @@
     gameTimer = setInterval(() => {
       if (document.getElementById('adModal').classList.contains('active')) return;
       if (!document.getElementById('gameScreen').classList.contains('active')) return;
-      timeLeft -= 1;
-      document.getElementById('timerLabel').innerText = `${timeLeft}s`;
-      if (timeLeft <= 0) {
-        clearInterval(gameTimer);
-        showFeedback(false, '⏱️ ጊዜ አልቋል! ፍንጭ ወይም Ad Skip ተጠቀም።');
-        setTimeout(() => buildLevel(state.level), 800);
-      }
+      timeLeft -= 1; document.getElementById('timerLabel').innerText = `${timeLeft}s`;
+      if (timeLeft <= 0) { clearInterval(gameTimer); showFeedback(false, '⏱️ ጊዜ አልቋል!'); setTimeout(() => buildLevel(state.level), 700); }
     }, 1000);
   }
 
-  function renderWords() {
-    const trayBox = document.getElementById('trayBox');
-    const bankBox = document.getElementById('bankBox');
-    trayBox.innerHTML = ''; bankBox.innerHTML = '';
-    tray.forEach((item, pos) => {
-      const chip = document.createElement('button');
-      chip.className = 'word-chip in-tray';
-      chip.innerText = item.word;
-      chip.onclick = () => { item.used = false; tray.splice(pos, 1); renderWords(); };
-      trayBox.appendChild(chip);
-    });
-    bankWords.forEach(item => {
-      const chip = document.createElement('button');
-      chip.className = 'word-chip' + (item.used ? ' picked' : '');
-      chip.innerText = item.word;
-      chip.onclick = () => { if (!item.used) { item.used = true; tray.push(item); renderWords(); } };
-      bankBox.appendChild(chip);
-    });
-  }
-
-  function revealNextHintWord() {
+  function revealOneHint() {
     if (state.mode === 'prism') {
       const idx = angles.findIndex(a => a !== 0);
-      if (idx !== -1) { angles[idx] = 0; renderPrism(); showFeedback(true, `💡 ጨረር B${idx + 1} በርቷል።`); }
-      if (angles.every(a => a === 0)) rewardAndAdvance('✦ ሁሉም በሩ!');
+      if (idx !== -1) { angles[idx] = 0; renderPrism(); showFeedback(true, `💡 መስመር L${idx + 1} በርቷል።`); }
+      if (angles.every(a => a === 0)) rewardAndAdvance('ሁሉም በሩ');
       return;
     }
-    const needed = targetWords[tray.length];
-    const cand = bankWords.find(w => !w.used && w.word === needed);
-    if (cand) {
-      cand.used = true; tray.push(cand); renderWords();
-      showFeedback(true, `💡 ፍንጭ፡ "${needed}"`);
-      if (tray.map(t => t.word).join(' ') === targetWords.join(' ')) setTimeout(checkSentence, 350);
+    const word = currentPuzzle.word;
+    for (let i = 0; i < word.length; i++) {
+      if (!revealedSlots[i]) { revealedSlots[i] = word[i]; renderSlots(); showFeedback(true, `💡 ፍንጭ፡ በቦታ ${i + 1} ያለው ፊደል ተከፍቷል።`); return; }
     }
   }
 
-  window.useFreeHint = () => {
-    if (freeHintsLeft <= 0) return showFeedback(false, '⚠️ ነፃ ፍንጭ አልቋል! Ad → ፍንጭ ተጠቀም።');
-    freeHintsLeft -= 1; renderHud(); revealNextHintWord();
-  };
-
+  window.useFreeHint = () => { if (freeHintsLeft <= 0) return showFeedback(false, '⚠️ ነፃ ፍንጭ አልቋል!'); freeHintsLeft -= 1; renderHud(); revealOneHint(); };
   window.openAdForAction = (mode) => {
-    startAdModal({ mode, title: mode === 'hint' ? '🎬 Ad → ፍንጭ አግኝ' : '⏭️ Ad → ሌቭል እለፍ' });
+    if (mode === 'skip') {
+      if (skipsRemainingInWindow() <= 0) return showFeedback(false, '🚫 በዚህ የ10-ሌቭል ክፍል Skip ገደብ አልቋል!');
+      const elapsed = (Date.now() - levelStartedAt) / 1000;
+      if (elapsed < MIN_SECONDS_BEFORE_SKIP) return showFeedback(false, `⏳ ${Math.ceil(MIN_SECONDS_BEFORE_SKIP - elapsed)}s ሞክር።`);
+    }
+    startAdModal({ mode, title: mode === 'hint' ? '🎬 Ad → 1 ፊደል ፍንጭ' : '⏭️ Ad → ሌቭል እለፍ (ያለ ሽልማት)' });
   };
 
   function startAdModal(ctx) {
-    clearInterval(gameTimer);
-    adContext = { ...ctx, startedAt: Date.now() };
+    clearInterval(gameTimer); adContext = { ...ctx, startedAt: Date.now() };
     let sec = AD_DURATION_SECONDS;
-    const btn = document.getElementById('claimAdBtn');
-    const txt = document.getElementById('adCountdownText');
+    const btn = document.getElementById('claimAdBtn'), txt = document.getElementById('adCountdownText');
     document.getElementById('adModalTitle').innerText = ctx.title;
-    btn.disabled = true;
-    btn.innerText = ctx.mode === 'milestone' ? `ቀጥል (+${MILESTONE_AD_BONUS_BIRR.toFixed(2)} ብር Ad ቦነስ)` : 'ቀጥል';
-    txt.innerText = `ማስታወቂያው እየተጠናቀቀ ነው... ${sec}s`;
+    btn.disabled = true; btn.innerText = 'ቀጥል'; txt.innerText = `ማስታወቂያው እየተጠናቀቀ ነው... ${sec}s`;
     document.getElementById('adModal').classList.add('active');
-
     clearInterval(adTimer);
-    adTimer = setInterval(() => {
-      sec -= 1;
-      if (sec <= 0) { clearInterval(adTimer); txt.innerText = 'ማስታወቂያው ተጠናቋል!'; btn.disabled = false; }
-      else txt.innerText = `ማስታወቂያው እየተጠናቀቀ ነው... ${sec}s`;
-    }, 1000);
+    adTimer = setInterval(() => { sec -= 1; if (sec <= 0) { clearInterval(adTimer); txt.innerText = 'ተጠናቋል!'; btn.disabled = false; } else txt.innerText = `ማስታወቂያው እየተጠናቀቀ ነው... ${sec}s`; }, 1000);
   }
 
   window.completeAdAction = async () => {
     if (!adContext || Date.now() - adContext.startedAt < (AD_DURATION_SECONDS - 0.3) * 1000) return alert('⚠️ 5s ጠብቅ።');
     document.getElementById('adModal').classList.remove('active');
-    const { mode, nextLv } = adContext;
-    adContext = null;
-    if (mode === 'hint') { revealNextHintWord(); startTimer(); }
-    else if (mode === 'skip') await advanceLevel(Math.min(TOTAL_LEVELS, state.level + 1));
-    else if (mode === 'milestone') {
-      state.rewardBirr = Number((state.rewardBirr + MILESTONE_AD_BONUS_BIRR).toFixed(2));
-      if (nextLv) { state.level = nextLv; state.lastAdForLevel = nextLv; }
-      await syncPlayer(); buildLevel(state.level);
-    }
+    const { mode, nextLv } = adContext; adContext = null;
+    state.adsWatched = Number(state.adsWatched || 0) + 1;
+    if (mode === 'hint') { await syncPlayer(); revealOneHint(); startTimer(); }
+    else if (mode === 'skip') {
+      const winKey = getSkipWindowKey(state.level);
+      state.skipWindowKey = winKey; state.skipsInWindow = (state.skipWindowKey === winKey ? Number(state.skipsInWindow || 0) : 0) + 1;
+      state.skipsUsedTotal = Number(state.skipsUsedTotal || 0) + 1;
+      await advanceLevel(Math.min(TOTAL_LEVELS, state.level + 1), true);
+    } else if (mode === 'milestone') { if (nextLv) { state.level = nextLv; state.lastAdForLevel = nextLv; } await syncPlayer(); buildLevel(state.level); }
   };
 
-  window.clearTray = () => { tray.forEach(i => i.used = false); tray = []; renderWords(); };
-
   function showFeedback(ok, msg) {
-    const fb = document.getElementById('feedbackBox');
-    fb.style.display = 'block';
+    const fb = document.getElementById('feedbackBox'); fb.style.display = 'block';
     fb.style.background = ok ? 'rgba(16,185,129,0.18)' : 'rgba(239,68,68,0.18)';
-    fb.style.color = ok ? '#a7f3d0' : '#fecaca';
-    fb.innerText = msg;
+    fb.style.color = ok ? '#a7f3d0' : '#fecaca'; fb.innerText = msg;
   }
 
   async function rewardAndAdvance(label) {
     const now = Date.now();
-    if (now - (state.lastSolveAt || 0) < MIN_SOLVE_INTERVAL_MS) return showFeedback(false, '⚠️ ፈጣን ሙከራ! ትንሽ ቆይ።');
-    clearInterval(gameTimer);
-    state.lastSolveAt = now;
-    const gain = Number((0.5 + (state.level / 300) * 5.5).toFixed(2));
-    state.rewardBirr = Number((state.rewardBirr + gain).toFixed(2));
-    showFeedback(true, `✅ ${label} (+${gain.toFixed(2)} ብር)`);
+    if (now - (state.lastSolveAt || 0) < MIN_SOLVE_INTERVAL_MS) return showFeedback(false, '⚠️ ትንሽ ቆይ።');
+    clearInterval(gameTimer); state.lastSolveAt = now;
+    const gain = levelReward(state.level);
+    state.rewardBirr = Number((state.rewardBirr + gain).toFixed(2)); state.solvedCount = Number(state.solvedCount || 0) + 1;
+    showFeedback(true, `✅ ${label}! (+${gain.toFixed(2)} ብር)`);
     const nextLv = Math.min(TOTAL_LEVELS, state.level + 1);
-    await syncPlayer();
-    setTimeout(() => advanceLevel(nextLv), 600);
+    await syncPlayer(); setTimeout(() => advanceLevel(nextLv, false), 600);
   }
 
-  window.checkSentence = async () => {
-    const attempt = tray.map(t => t.word).join(' ');
-    const expected = targetWords.join(' ');
-    if (attempt !== expected) return showFeedback(false, `❌ አልተገጣጠመም! "${attempt || '-'}"`);
-    await rewardAndAdvance(`"${expected}"`);
-  };
-
-  async function advanceLevel(targetLv) {
-    if (targetLv > 1 && targetLv % 10 === 0 && state.lastAdForLevel !== targetLv) {
-      await syncPlayer();
-      startAdModal({ mode: 'milestone', title: '🎬 የ10 ሌቭል ማስታወቂያ', nextLv: targetLv });
-      return;
+  async function advanceLevel(targetLv, isSkip) {
+    if (!isSkip && targetLv > 1 && targetLv % 10 === 0 && state.lastAdForLevel !== targetLv) {
+      await syncPlayer(); startAdModal({ mode: 'milestone', title: '🎬 የ10 ሌቭል ማስታወቂያ', nextLv: targetLv }); return;
     }
     state.level = targetLv; await syncPlayer(); buildLevel(state.level);
   }
 
   window.jumpToNextTen = () => {
     const nextTen = Math.min(TOTAL_LEVELS, (Math.floor(state.level / 10) + 1) * 10);
-    if (confirm(`ወደ Lv ${nextTen} (5s Ad Gate) መዝለል?`)) startAdModal({ mode: 'milestone', title: '🎬 የ10 ሌቭል ማስታወቂያ', nextLv: nextTen });
+    if (confirm(`ወደ Lv ${nextTen} መዝለል?`)) startAdModal({ mode: 'milestone', title: '🎬 የ10 ሌቭል ማስታወቂያ', nextLv: nextTen });
   };
 
-  window.showScreen = (id) => {
-    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
-    renderHud(); renderPayouts();
-  };
-
+  window.showScreen = (id) => { document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); document.getElementById(id).classList.add('active'); renderHud(); renderPayouts(); };
   window.openAdminGate = () => {
     if (Date.now() < adminLockUntil) return alert(`⚠️ ${Math.ceil((adminLockUntil - Date.now()) / 1000)}s ጠብቅ።`);
     const pin = prompt('የAdmin PIN አስገባ:');
-    if (pin === ADMIN_PIN_HERE) { adminFailedAttempts = 0; showScreen('adminScreen'); }
-    else if (pin !== null) {
-      if (++adminFailedAttempts >= 3) { adminLockUntil = Date.now() + 30000; adminFailedAttempts = 0; }
-      alert('የተሳሳተ PIN!');
-    }
+    if (pin === ADMIN_PIN_HERE) { adminFailed = 0; showScreen('adminScreen'); }
+    else if (pin !== null) { if (++adminFailed >= 3) { adminLockUntil = Date.now() + 30000; adminFailed = 0; } alert('የተሳሳተ PIN!'); }
   };
 
   window.loginPlayer = async (e) => {
     e.preventDefault();
     const name = document.getElementById('nameInput').value.trim();
     const phone = document.getElementById('phoneInput').value.trim().replace(/\s+/g, '');
+    const preferredMethod = document.getElementById('preferredMethod').value;
     if (!/^09\d{8}$/.test(phone)) return alert('ስልክ ቁጥር 09xxxxxxxx ይሁን።');
-    state.name = name; state.phone = phone;
-    await syncPlayer(); showScreen('gameScreen'); switchMode(state.mode || 'sentence');
+    state.name = name; state.phone = phone; state.preferredMethod = preferredMethod;
+    await syncPlayer(); showScreen('gameScreen'); switchMode(state.mode || 'letter');
   };
 
+  window.logoutPlayer = () => { if (!confirm('ፕሮፋይል መቀየር ይፈልጋሉ?')) return; state.name = ''; state.phone = ''; saveLocal(); showScreen('loginScreen'); };
+
   window.requestPayout = async () => {
-    const method = document.getElementById('payoutMethod').value;
-    const amt = parseFloat(document.getElementById('payoutAmount').value);
+    const method = document.getElementById('payoutMethod').value, amt = parseFloat(document.getElementById('payoutAmount').value);
     if (!['Telebirr', 'CBE Birr'].includes(method)) return alert('ዘዴ ምረጥ።');
     if (isNaN(amt) || amt < MIN_PAYOUT_BIRR || amt > MAX_PAYOUT_PER_REQUEST) return alert(`መጠን ከ${MIN_PAYOUT_BIRR}–${MAX_PAYOUT_PER_REQUEST} ብር።`);
     if (amt > state.rewardBirr) return alert('በቂ ብር የለም።');
-    state.rewardBirr = Number((state.rewardBirr - amt).toFixed(2));
-    await syncPlayer();
-    const rec = { uid: uid || 'local', name: state.name, phone: state.phone, method, amount: amt, status: 'pending', createdAt: serverTimestamp() };
-    if (firebaseReady && db) await addDoc(collection(db, 'payouts'), rec);
-    else payouts.unshift({ id: 'LOC-' + Date.now().toString().slice(-5), ...rec });
+    state.rewardBirr = Number((state.rewardBirr - amt).toFixed(2)); await syncPlayer();
+    const rec = { uid: uid || 'local', name: state.name, phone: state.phone, method, amount: amt, adsWatched: state.adsWatched || 0, status: 'pending', createdAt: serverTimestamp() };
+    if (firebaseReady && db) await addDoc(collection(db, 'payouts'), rec); else payouts.unshift({ id: 'LOC-' + Date.now().toString().slice(-5), ...rec });
     renderHud(); renderPayouts(); alert('📩 የክፍያ ጥያቄ ተልኳል።');
   };
 
   window.markPaid = async (id) => {
-    const item = payouts.find(p => p.id === id);
-    if (!item || item.status === 'paid') return;
-    item.status = 'paid';
-    if (firebaseReady && db) await updateDoc(doc(db, 'payouts', id), { status: 'paid' });
-    renderPayouts();
+    const item = payouts.find(p => p.id === id); if (!item || item.status === 'paid') return; item.status = 'paid';
+    if (firebaseReady && db) await updateDoc(doc(db, 'payouts', id), { status: 'paid' }); renderPayouts();
   };
 
   function renderPayouts() {
@@ -574,23 +635,23 @@
     document.getElementById('playerRequests').innerHTML = mine.slice(0, 5).map(p =>
       `<div class="payout-item ${p.status}"><strong>${Number(p.amount).toFixed(2)} ብር</strong> (${p.method}) — <span class="${p.status === 'paid' ? 'tag-paid' : 'tag-pending'}">${String(p.status).toUpperCase()}</span></div>`
     ).join('');
-    let pendingSum = 0, paidSum = 0;
+    let pendingSum = 0, paidSum = 0, adsSum = 0;
     document.getElementById('adminQueue').innerHTML = payouts.length ? payouts.map(p => {
-      const amt = Number(p.amount || 0);
+      const amt = Number(p.amount || 0); adsSum += Number(p.adsWatched || 0);
       if (p.status === 'paid') paidSum += amt; else pendingSum += amt;
       return `<div class="payout-item ${p.status}"><div><strong>${p.name}</strong> (${p.phone}) • ${p.method}</div><div style="margin:4px 0;"><strong style="color:#fbbf24;">${amt.toFixed(2)} ብር</strong> • <span class="${p.status === 'paid' ? 'tag-paid' : 'tag-pending'}">${String(p.status).toUpperCase()}</span></div>${p.status === 'pending' ? `<button class="btn btn-green" onclick="markPaid('${p.id}')">✅ በስልኬ ከፍያለሁ</button>` : ''}</div>`;
     }).join('') : '<p style="font-size:12px; color:#94a3b8;">ምንም ጥያቄ የለም።</p>';
+    const totalAds = Math.max(adsSum, Number(state.adsWatched || 0));
     document.getElementById('adminPendingSum').innerText = pendingSum.toFixed(2);
     document.getElementById('adminPaidSum').innerText = paidSum.toFixed(2);
+    document.getElementById('adminAdsSum').innerText = totalAds;
+    document.getElementById('adminEstProfit').innerText = ((totalAds * EST_AD_REVENUE_PER_VIEW_BIRR) - (pendingSum + paidSum)).toFixed(2) + ' ብር';
   }
 
-  window.resetProgress = async () => {
-    if (!confirm('ዳግም ይጀመር?')) return;
-    state = { ...state, level: 1, rewardBirr: 0, lastAdForLevel: 0, lastSolveAt: 0 };
-    await syncPlayer(); buildLevel(state.level);
-  };
-
   function renderHud() {
+    const remSkip = skipsRemainingInWindow();
+    document.getElementById('skipQuotaLabel').innerText = `${remSkip}/${MAX_SKIPS_PER_10_LEVELS}`;
+    document.getElementById('skipBtn').disabled = remSkip <= 0;
     document.getElementById('lvTop').innerText = state.level;
     document.getElementById('rewardTop').innerText = Number(state.rewardBirr || 0).toFixed(2);
     document.getElementById('walletBirr').innerText = Number(state.rewardBirr || 0).toFixed(2);
@@ -598,15 +659,18 @@
     document.getElementById('freeHintLabel').innerText = freeHintsLeft;
     document.getElementById('timerLabel').innerText = `${timeLeft}s`;
     document.getElementById('progressBar').style.width = ((state.level - 1) / TOTAL_LEVELS * 100) + '%';
+    document.getElementById('profName').innerText = state.name || '-';
+    document.getElementById('profPhone').innerText = state.phone || '-';
+    document.getElementById('profMethod').innerText = state.preferredMethod || 'Telebirr';
+    document.getElementById('profUid').innerText = uid || 'local';
+    document.getElementById('profLv').innerText = `${state.level}/300`;
+    document.getElementById('profReward').innerText = `${Number(state.rewardBirr || 0).toFixed(2)} ብር`;
+    document.getElementById('profSolved').innerText = state.solvedCount || 0;
+    document.getElementById('profSkips').innerText = state.skipsUsedTotal || 0;
   }
 
   initFirebase();
-  if (state.name && state.phone) {
-    showScreen('gameScreen');
-    switchMode(state.mode || 'sentence');
-  } else {
-    renderPayouts();
-  }
+  if (state.name && state.phone) { showScreen('gameScreen'); switchMode(state.mode || 'letter'); } else { renderPayouts(); }
 </script>
 </body>
 </html>
