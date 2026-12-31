@@ -3,57 +3,55 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>300 Levels Firebase + Every-10-Lv Ads Game</title>
+  <title>Prism Loom 300 — Firebase + 10-Lv Ads</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-    body { background: #090d16; color: #f8fafc; display: flex; justify-content: center; min-height: 100dvh; }
-    .app { width: 100%; max-width: 460px; background: #111827; min-height: 100dvh; display: flex; flex-direction: column; box-shadow: 0 0 35px rgba(0,0,0,0.8); }
+    body { background: #060911; color: #f8fafc; display: flex; justify-content: center; min-height: 100dvh; }
+    .app { width: 100%; max-width: 460px; background: #0f1624; min-height: 100dvh; display: flex; flex-direction: column; }
 
-    .topbar { background: #0b101b; padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1f2937; font-size: 12px; gap: 6px; }
-    .pill { background: #1f2937; border: 1px solid #374151; padding: 5px 9px; border-radius: 999px; font-weight: bold; cursor: pointer; }
-    .pill.gold { color: #fbbf24; border-color: rgba(251,191,36,0.4); }
-    .pill.green { color: #34d399; border-color: rgba(52,211,153,0.4); }
+    .topbar { background: #080c14; padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #1e293b; font-size: 12px; gap: 6px; }
+    .pill { background: #1e293b; border: 1px solid #334155; padding: 5px 9px; border-radius: 999px; font-weight: bold; cursor: pointer; }
+    .pill.gold { color: #fbbf24; border-color: rgba(251,191,36,0.45); }
+    .pill.green { color: #34d399; border-color: rgba(52,211,153,0.45); }
 
-    .ad-banner { background: linear-gradient(90deg, #1e293b, #0f172a); border-bottom: 1px dashed #475569; padding: 8px 12px; text-align: center; font-size: 11px; color: #cbd5e1; }
-    .ad-banner strong { color: #fbbf24; }
+    .ad-strip { background: #151f33; border-bottom: 1px dashed #475569; padding: 7px 12px; font-size: 11px; text-align: center; color: #cbd5e1; }
+    .ad-strip strong { color: #38bdf8; }
 
     .screen { display: none; padding: 14px; flex: 1; flex-direction: column; gap: 10px; }
     .screen.active { display: flex; }
 
-    .card { background: #182234; border: 1px solid #2b3a55; border-radius: 16px; padding: 15px; }
-    h1 { font-size: 21px; color: #fbbf24; margin-bottom: 6px; }
-    h2 { font-size: 16px; line-height: 1.45; margin: 10px 0 12px; }
+    .card { background: #151f33; border: 1px solid #283854; border-radius: 16px; padding: 15px; }
+    h1 { font-size: 20px; color: #38bdf8; margin-bottom: 6px; }
     p { font-size: 13px; color: #cbd5e1; line-height: 1.45; }
 
-    input, select { width: 100%; padding: 10px 12px; border-radius: 11px; border: 1px solid #334155; background: #0b101b; color: #fff; font-size: 14px; margin-bottom: 9px; outline: none; }
-
+    input, select { width: 100%; padding: 10px 12px; border-radius: 11px; border: 1px solid #334155; background: #080c14; color: #fff; font-size: 14px; margin-bottom: 9px; outline: none; }
     .btn { width: 100%; padding: 11px; border: none; border-radius: 11px; font-size: 13px; font-weight: bold; cursor: pointer; }
-    .btn-gold { background: linear-gradient(90deg, #f59e0b, #fbbf24); color: #000; }
-    .btn-green { background: linear-gradient(90deg, #10b981, #34d399); color: #000; }
-    .btn-dark { background: #263349; color: #fff; border: 1px solid #3b4d6b; }
+    .btn-cyan { background: linear-gradient(90deg, #06b6d4, #38bdf8); color: #041019; }
+    .btn-green { background: linear-gradient(90deg, #10b981, #34d399); color: #041911; }
+    .btn-dark { background: #22304a; color: #fff; border: 1px solid #374b6e; }
 
-    .opt { width: 100%; text-align: left; padding: 11px 13px; border-radius: 11px; background: #0f172a; color: #fff; border: 1px solid #334155; margin-bottom: 7px; cursor: pointer; font-size: 14px; }
-    .opt:hover { border-color: #fbbf24; background: #1e293b; }
+    .loom-wrap { position: relative; width: 320px; height: 320px; margin: 8px auto; border-radius: 50%; background: radial-gradient(circle, #13213a 0%, #090e1a 72%); border: 1px solid #283854; }
+    .node {
+      position: absolute; width: 64px; height: 64px; margin: -32px 0 0 -32px;
+      border-radius: 50%; border: 2px solid #475569; background: #0b1220; color: #e2e8f0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-weight: bold; font-size: 12px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+    .node.lit { border-color: #38bdf8; box-shadow: 0 0 18px rgba(56,189,248,0.65); color: #7dd3fc; }
+    .node.core { left: 50%; top: 50%; width: 74px; height: 74px; margin: -37px 0 0 -37px; border-color: #fbbf24; color: #fbbf24; cursor: default; }
 
-    .meta-row { display: flex; justify-content: space-between; font-size: 12px; color: #94a3b8; margin-bottom: 5px; }
-    .bar-wrap { height: 8px; background: #263349; border-radius: 999px; overflow: hidden; margin-bottom: 10px; }
-    .bar { height: 100%; background: linear-gradient(90deg, #38bdf8, #fbbf24); width: 0%; transition: width 0.25s; }
-
-    .tier-badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: bold; background: #2563eb; color: #fff; }
-    .tier-badge.hard { background: #dc2626; }
-    .tier-badge.mid { background: #d97706; }
-
-    .feedback { margin-top: 8px; padding: 9px; border-radius: 10px; font-size: 12px; display: none; }
+    .hud { display: flex; justify-content: space-between; font-size: 12px; color: #94a3b8; }
     .nav-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
+    .status-msg { text-align: center; font-size: 12px; min-height: 18px; color: #7dd3fc; }
 
-    .payout-item { background: #0b101b; border: 1px solid #334155; border-radius: 12px; padding: 10px; margin-bottom: 8px; font-size: 12px; }
+    .payout-item { background: #080c14; border: 1px solid #334155; border-radius: 12px; padding: 10px; margin-bottom: 8px; font-size: 12px; }
     .payout-item.paid { border-color: #10b981; opacity: 0.85; }
     .tag-pending { color: #fbbf24; font-weight: bold; }
     .tag-paid { color: #34d399; font-weight: bold; }
 
     .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 50; align-items: center; justify-content: center; padding: 16px; }
     .modal.active { display: flex; }
-    .modal-box { width: 100%; max-width: 390px; background: #182234; border: 1px solid #fbbf24; border-radius: 16px; padding: 18px; text-align: center; }
+    .modal-box { width: 100%; max-width: 390px; background: #151f33; border: 1px solid #38bdf8; border-radius: 16px; padding: 18px; text-align: center; }
   </style>
 </head>
 <body>
@@ -64,51 +62,46 @@
     <div class="pill" onclick="openAdminGate()">👑 Admin</div>
   </div>
 
-  <!-- AD_HOOKS: Banner Ad Slot -->
-  <div class="ad-banner" id="adBannerSlot">
-    📢 <strong>Ad Slot (Banner):</strong> በየ 10 ሌቭሉ ማስታወቂያ ይታያል • Firebase Sync: <span id="syncLabel">Connecting...</span>
+  <div class="ad-strip">
+    ✦ <strong>Prism Loom:</strong> በየ 10 ሌቭሉ ማስታወቂያ • Firebase: <span id="syncLabel">Connecting...</span>
   </div>
 
-  <!-- 1. LOGIN -->
+  <!-- LOGIN -->
   <div id="loginScreen" class="screen active">
     <div class="card" style="text-align:center;">
-      <div style="font-size:46px; margin-bottom:8px;">🔥</div>
-      <h1>300 Levels + Firebase</h1>
-      <p>በየ 10 ሌቭሉ ማስታወቂያ ይከፈታል፤ ውጤት እና የክፍያ ጥያቄዎች በFirebase ይቀመጣሉ።</p>
+      <div style="font-size:44px; margin-bottom:8px;">✦</div>
+      <h1>Prism Loom 300</h1>
+      <p>6ቱን የብርሃን ነጥቦች በትክክለኛው አቅጣጫ አዙርና ሁሉንም በአንድ ጊዜ አብራ።</p>
       <form onsubmit="loginPlayer(event)">
         <input type="text" id="nameInput" placeholder="ሙሉ ስም" required />
         <input type="tel" id="phoneInput" placeholder="ስልክ ቁጥር (09xxxxxxxx)" required />
-        <button class="btn btn-gold" type="submit">ግባ እና ጀምር</button>
+        <button class="btn btn-cyan" type="submit">ጀምር</button>
       </form>
     </div>
   </div>
 
-  <!-- 2. GAME -->
+  <!-- GAME -->
   <div id="gameScreen" class="screen">
-    <div class="meta-row">
+    <div class="hud">
       <span>ተጫዋች: <strong id="playerLabel"></strong></span>
-      <span>Ad Breaks: <strong id="adsCountLabel">0</strong></span>
+      <span>የበራ ነጥብ: <strong id="litCountLabel">0/6</strong></span>
     </div>
-    <div class="bar-wrap"><div class="bar" id="progressBar"></div></div>
 
     <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <span class="tier-badge" id="tierBadge">ቀላል (1-60)</span>
-        <span style="font-size:12px; color:#fbbf24;">+<span id="lvReward">0.50</span> ብር</span>
+      <div class="loom-wrap" id="loomWrap">
+        <div class="node core" id="coreNode">CORE</div>
       </div>
-      <h2 id="qText"></h2>
-      <div id="optsBox"></div>
-      <div class="feedback" id="feedbackBox"></div>
+      <div class="status-msg" id="statusMsg">ነጥብ ስትነካ ራሱን እና ጎረቤቱን ያዞራል።</div>
     </div>
 
     <div class="nav-row">
+      <button class="btn btn-dark" onclick="scrambleLevel()">↻ ቀይር</button>
       <button class="btn btn-dark" onclick="jumpToNextTen()">⏭️ +10 Lv</button>
       <button class="btn btn-dark" onclick="showScreen('walletScreen')">💳 ቦርሳ</button>
-      <button class="btn btn-dark" onclick="resetProgress()">🔄 ዳግም</button>
     </div>
   </div>
 
-  <!-- 3. WALLET -->
+  <!-- WALLET -->
   <div id="walletScreen" class="screen">
     <div class="card">
       <h1>የሽልማት ቦርሳ</h1>
@@ -124,7 +117,7 @@
     </div>
   </div>
 
-  <!-- 4. ADMIN PAYOUT QUEUE -->
+  <!-- ADMIN -->
   <div id="adminScreen" class="screen">
     <div class="card">
       <h1>👑 የባለቤት ክፍያ መቆጣጠሪያ</h1>
@@ -138,15 +131,12 @@
   </div>
 </div>
 
-<!-- EVERY-10-LEVELS AD GATE MODAL -->
+<!-- EVERY 10 LEVELS AD MODAL -->
 <div class="modal" id="adModal">
   <div class="modal-box">
-    <h2 style="color:#fbbf24; margin-top:0;">🎬 የ10 ሌቭል ማስታወቂያ</h2>
+    <h2 style="color:#38bdf8; margin-bottom:8px;">✦ የ10 ሌቭል ማስታወቂያ</h2>
     <p id="adCountdownText">ማስታወቂያው እየተጠናቀቀ ነው... 5s</p>
-    <div id="adScriptMount" style="margin:10px 0; font-size:11px; color:#94a3b8;">
-      <!-- AD_HOOKS: Replace with real AdSense/Rewarded tag when live -->
-    </div>
-    <button class="btn btn-green" id="claimAdBtn" disabled onclick="continueAfterAd()">ቀጥል (+3.00 ብር Ad ቦነስ)</button>
+    <button class="btn btn-green" style="margin-top:12px;" id="claimAdBtn" disabled onclick="continueAfterAd()">ቀጥል (+3.00 ብር Ad ቦነስ)</button>
   </div>
 </div>
 
@@ -157,7 +147,6 @@
     getFirestore, doc, setDoc, onSnapshot, collection, addDoc, updateDoc, query, orderBy, serverTimestamp
   } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
 
-  // 1) የራስህን Firebase Config እዚህ ቅዳ
   const firebaseConfig = {
     apiKey: "YOUR_API_KEY",
     authDomain: "YOUR_PROJECT.firebaseapp.com",
@@ -168,116 +157,116 @@
   };
 
   const TOTAL_LEVELS = 300;
-  const ADMIN_PIN = '1234'; // ለሙከራ ብቻ፤ ለምርት Backend/Custom Claims ተጠቀም
+  const ADMIN_PIN = '1234';
+  const N = 6;
 
   let db = null, auth = null, uid = null, firebaseReady = false;
-  let state = JSON.parse(localStorage.getItem('fb_game_state')) || {
-    name: '', phone: '', level: 1, rewardBirr: 0, adsWatched: 0, lastAdForLevel: 0
+  let state = JSON.parse(localStorage.getItem('pl300_state')) || {
+    name: '', phone: '', level: 1, rewardBirr: 0, lastAdForLevel: 0
   };
   let payouts = [];
+  let angles = [0, 0, 0, 0, 0, 0]; // 0 = aligned (lit), 1/2/3 = rotated
   let pendingNextLevel = null;
   let adTimer = null;
 
-  function saveLocal() {
-    localStorage.setItem('fb_game_state', JSON.stringify(state));
-  }
+  function saveLocal() { localStorage.setItem('pl300_state', JSON.stringify(state)); }
 
-  async function syncPlayerDoc() {
+  async function syncPlayer() {
     saveLocal();
     if (!firebaseReady || !uid) return;
-    await setDoc(doc(db, 'players', uid), {
-      ...state,
-      updatedAt: serverTimestamp()
-    }, { merge: true });
+    await setDoc(doc(db, 'players', uid), { ...state, updatedAt: serverTimestamp() }, { merge: true });
   }
 
   function initFirebase() {
     try {
       if (firebaseConfig.apiKey === "YOUR_API_KEY") {
-        document.getElementById('syncLabel').innerText = 'Local Demo (Add Firebase Config)';
+        document.getElementById('syncLabel').innerText = 'Local Demo';
         return;
       }
       const app = initializeApp(firebaseConfig);
       auth = getAuth(app);
       db = getFirestore(app);
-
-      signInAnonymously(auth).catch(() => {
-        document.getElementById('syncLabel').innerText = 'Auth Error';
-      });
-
+      signInAnonymously(auth).catch(() => {});
       onAuthStateChanged(auth, (user) => {
         if (!user) return;
         uid = user.uid;
         firebaseReady = true;
         document.getElementById('syncLabel').innerText = 'Live Firestore';
-
         onSnapshot(doc(db, 'players', uid), (snap) => {
-          if (snap.exists()) {
-            state = { ...state, ...snap.data() };
-            saveLocal();
-            renderAll();
-          }
+          if (snap.exists()) { state = { ...state, ...snap.data() }; saveLocal(); renderHud(); }
         });
-
-        const q = query(collection(db, 'payouts'), orderBy('createdAt', 'desc'));
-        onSnapshot(q, (snap) => {
+        onSnapshot(query(collection(db, 'payouts'), orderBy('createdAt', 'desc')), (snap) => {
           payouts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
           renderPayouts();
         });
       });
     } catch {
-      document.getElementById('syncLabel').innerText = 'Offline/Config Needed';
+      document.getElementById('syncLabel').innerText = 'Offline';
     }
   }
 
-  window.showScreen = (id) => {
-    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
-    renderAll();
-  };
-
-  window.openAdminGate = () => {
-    const pin = prompt('የAdmin PIN አስገባ:');
-    if (pin === ADMIN_PIN) showScreen('adminScreen');
-    else if (pin !== null) alert('የተሳሳተ PIN!');
-  };
-
-  window.loginPlayer = async (e) => {
-    e.preventDefault();
-    state.name = document.getElementById('nameInput').value.trim();
-    state.phone = document.getElementById('phoneInput').value.trim();
-    await syncPlayerDoc();
-    showScreen('gameScreen');
-  };
-
-  function getLevelConfig(lv) {
-    if (lv <= 60) {
-      const a = (lv * 3) % 20 + 2, b = (lv * 5) % 15 + 1;
-      return { tier: 'ቀላል (1-60)', cls: '', q: `[Lv ${lv}] ${a} + ${b} = ?`, ans: a + b, reward: 0.50 };
-    }
-    if (lv <= 120) {
-      const a = (lv * 4) % 30 + 10, b = (lv * 2) % 12 + 3;
-      return { tier: 'መካከለኛ (61-120)', cls: 'mid', q: `[Lv ${lv}] ${a} × ${b} = ?`, ans: a * b, reward: 1.00 };
-    }
-    if (lv <= 200) {
-      const base = (lv % 12) + 4;
-      return { tier: 'ከባድ (121-200)', cls: 'mid', q: `[Lv ${lv}] ${base}² = ?`, ans: base * base, reward: 2.00 };
-    }
-    if (lv <= 260) {
-      const x = (lv % 19) + 7, k = (lv % 7) + 3;
-      return { tier: 'በጣም ከባድ (201-260)', cls: 'hard', q: `[Lv ${lv}] (x - ${lv}) ÷ ${k} = ${x} → x = ?`, ans: x * k + lv, reward: 3.50 };
-    }
-    const n = (lv % 25) + 15;
-    return { tier: 'ማስተር (261-300)', cls: 'hard', q: `[Lv ${lv}] ከ1 እስከ ${n} ድምር = ?`, ans: (n * (n + 1)) / 2, reward: 6.00 };
+  function levelReward(lv) {
+    if (lv <= 60) return 0.50;
+    if (lv <= 120) return 1.00;
+    if (lv <= 200) return 2.00;
+    if (lv <= 260) return 3.50;
+    return 6.00;
   }
 
-  function buildOptions(correct) {
-    const set = new Set([correct]);
-    while (set.size < 4) {
-      const off = Math.floor(Math.random() * 25) + 1;
-      set.add(Math.random() > 0.5 ? correct + off : Math.max(1, correct - off));
+  function buildNodes() {
+    const wrap = document.getElementById('loomWrap');
+    wrap.querySelectorAll('.node:not(.core)').forEach(el => el.remove());
+    const radius = 112;
+    for (let i = 0; i < N; i++) {
+      const rad = (i * 60 - 90) * Math.PI / 180;
+      const x = 160 + radius * Math.cos(rad);
+      const y = 160 + radius * Math.sin(rad);
+      const btn = document.createElement('button');
+      btn.className = 'node';
+      btn.style.left = x + 'px';
+      btn.style.top = y + 'px';
+      btn.dataset.idx = i;
+      btn.onclick = () => rotateCluster(i);
+      wrap.appendChild(btn);
     }
-    return [...set].sort(() => Math.random() - 0.5);
+    scrambleLevel();
+  }
+
+  window.scrambleLevel = () => {
+    const steps = state.level > 150 ? 4 : 2;
+    angles = Array.from({ length: N }, () => (Math.floor(Math.random() * 3) + 1) * steps % 4);
+    if (angles.every(a => a === 0)) angles[0] = 1;
+    renderLoom();
+  };
+
+  function rotateCluster(i) {
+    const prev = (i + N - 1) % N;
+    const next = (i + 1) % N;
+    angles[i] = (angles[i] + 1) % 4;
+    angles[prev] = (angles[prev] + 1) % 4;
+    if (state.level > 80) angles[next] = (angles[next] + 1) % 4;
+    renderLoom();
+
+    if (angles.every(a => a === 0)) {
+      document.getElementById('statusMsg').innerText = '✦ ሁሉም በሩ! ወደ ቀጣዩ ደረጃ...';
+      setTimeout(completeLevel, 450);
+    }
+  }
+
+  function renderLoom() {
+    let lit = 0;
+    document.querySelectorAll('.node:not(.core)').forEach(btn => {
+      const i = Number(btn.dataset.idx);
+      const isLit = angles[i] === 0;
+      if (isLit) lit += 1;
+      btn.className = 'node' + (isLit ? ' lit' : '');
+      btn.style.transform = `rotate(${angles[i] * 90}deg)`;
+      btn.innerHTML = `<span>${isLit ? '✦' : '┆'}</span><small>N${i + 1}</small>`;
+    });
+    document.getElementById('litCountLabel').innerText = `${lit}/${N}`;
+    document.getElementById('coreNode').style.boxShadow = lit === N
+      ? '0 0 28px rgba(251,191,36,0.9)'
+      : '0 0 12px rgba(251,191,36,0.25)';
   }
 
   function triggerEvery10LevelsAd(nextLv) {
@@ -303,7 +292,6 @@
   }
 
   window.continueAfterAd = async () => {
-    state.adsWatched += 1;
     state.rewardBirr += 3.00;
     if (pendingNextLevel) {
       state.level = pendingNextLevel;
@@ -311,59 +299,49 @@
       pendingNextLevel = null;
     }
     document.getElementById('adModal').classList.remove('active');
-    await syncPlayerDoc();
-    renderAll();
+    await syncPlayer();
+    renderHud();
+    scrambleLevel();
   };
 
-  async function advanceLevel(targetLv) {
-    if (targetLv > 1 && targetLv % 10 === 0 && state.lastAdForLevel !== targetLv) {
-      await syncPlayerDoc();
-      triggerEvery10LevelsAd(targetLv);
-      return;
+  async function completeLevel() {
+    state.rewardBirr += levelReward(state.level);
+    const nextLv = Math.min(TOTAL_LEVELS, state.level + 1);
+    await syncPlayer();
+    if (nextLv > 1 && nextLv % 10 === 0 && state.lastAdForLevel !== nextLv) {
+      triggerEvery10LevelsAd(nextLv);
+    } else {
+      state.level = nextLv;
+      await syncPlayer();
+      renderHud();
+      scrambleLevel();
     }
-    state.level = targetLv;
-    await syncPlayerDoc();
-    renderAll();
-  }
-
-  function renderLevel() {
-    const cfg = getLevelConfig(state.level);
-    const badge = document.getElementById('tierBadge');
-    badge.innerText = cfg.tier;
-    badge.className = 'tier-badge ' + cfg.cls;
-    document.getElementById('lvReward').innerText = cfg.reward.toFixed(2);
-    document.getElementById('qText').innerText = cfg.q;
-    document.getElementById('feedbackBox').style.display = 'none';
-
-    const box = document.getElementById('optsBox');
-    box.innerHTML = '';
-    buildOptions(cfg.ans).forEach(val => {
-      const btn = document.createElement('button');
-      btn.className = 'opt';
-      btn.innerText = val;
-      btn.onclick = async () => {
-        const fb = document.getElementById('feedbackBox');
-        fb.style.display = 'block';
-        if (val !== cfg.ans) {
-          fb.style.background = 'rgba(239,68,68,0.16)';
-          fb.style.color = '#fecaca';
-          fb.innerText = '❌ የተሳሳተ መልስ!';
-          return;
-        }
-        state.rewardBirr += cfg.reward;
-        fb.style.background = 'rgba(16,185,129,0.16)';
-        fb.style.color = '#a7f3d0';
-        fb.innerText = `✅ ትክክል! +${cfg.reward.toFixed(2)} ብር`;
-        const nextLv = Math.min(TOTAL_LEVELS, state.level + 1);
-        setTimeout(() => advanceLevel(nextLv), 450);
-      };
-      box.appendChild(btn);
-    });
   }
 
   window.jumpToNextTen = () => {
     const nextTen = Math.min(TOTAL_LEVELS, (Math.floor(state.level / 10) + 1) * 10);
-    if (confirm(`ወደ Lv ${nextTen} (የ10 ሌቭል Ad Gate) መሄድ?`)) advanceLevel(nextTen);
+    if (confirm(`ወደ Lv ${nextTen} (Ad Gate) መዝለል?`)) triggerEvery10LevelsAd(nextTen);
+  };
+
+  window.showScreen = (id) => {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    renderHud();
+    renderPayouts();
+  };
+
+  window.openAdminGate = () => {
+    const pin = prompt('የAdmin PIN አስገባ:');
+    if (pin === ADMIN_PIN) showScreen('adminScreen');
+    else if (pin !== null) alert('የተሳሳተ PIN!');
+  };
+
+  window.loginPlayer = async (e) => {
+    e.preventDefault();
+    state.name = document.getElementById('nameInput').value.trim();
+    state.phone = document.getElementById('phoneInput').value.trim();
+    await syncPlayer();
+    showScreen('gameScreen');
   };
 
   window.requestPayout = async () => {
@@ -373,24 +351,12 @@
     if (amt > state.rewardBirr) return alert('በቂ ብር የለም።');
 
     state.rewardBirr -= amt;
-    await syncPlayerDoc();
-
-    const record = {
-      uid: uid || 'local',
-      name: state.name || 'ተጫዋች',
-      phone: state.phone || '-',
-      method,
-      amount: amt,
-      status: 'pending',
-      createdAt: serverTimestamp()
-    };
-
-    if (firebaseReady && db) {
-      await addDoc(collection(db, 'payouts'), record);
-    } else {
-      payouts.unshift({ id: 'LOC-' + Date.now().toString().slice(-5), ...record });
-    }
-    renderAll();
+    await syncPlayer();
+    const rec = { uid: uid || 'local', name: state.name, phone: state.phone, method, amount: amt, status: 'pending', createdAt: serverTimestamp() };
+    if (firebaseReady && db) await addDoc(collection(db, 'payouts'), rec);
+    else payouts.unshift({ id: 'LOC-' + Date.now().toString().slice(-5), ...rec });
+    renderHud();
+    renderPayouts();
     alert('📩 የክፍያ ጥያቄ ተልኳል።');
   };
 
@@ -398,19 +364,14 @@
     const item = payouts.find(p => p.id === id);
     if (!item) return;
     item.status = 'paid';
-    if (firebaseReady && db) {
-      await updateDoc(doc(db, 'payouts', id), { status: 'paid' });
-    }
+    if (firebaseReady && db) await updateDoc(doc(db, 'payouts', id), { status: 'paid' });
     renderPayouts();
   };
 
   function renderPayouts() {
     const mine = uid ? payouts.filter(p => p.uid === uid) : payouts;
     document.getElementById('playerRequests').innerHTML = mine.slice(0, 5).map(p =>
-      `<div class="payout-item ${p.status}">
-        <strong>${p.amount.toFixed(2)} ብር</strong> (${p.method}) —
-        <span class="${p.status === 'paid' ? 'tag-paid' : 'tag-pending'}">${p.status.toUpperCase()}</span>
-      </div>`
+      `<div class="payout-item ${p.status}"><strong>${p.amount.toFixed(2)} ብር</strong> (${p.method}) — <span class="${p.status === 'paid' ? 'tag-paid' : 'tag-pending'}">${p.status.toUpperCase()}</span></div>`
     ).join('');
 
     let pendingSum = 0, paidSum = 0;
@@ -418,8 +379,7 @@
       if (p.status === 'paid') paidSum += p.amount; else pendingSum += p.amount;
       return `<div class="payout-item ${p.status}">
         <div><strong>${p.name}</strong> (${p.phone}) • ${p.method}</div>
-        <div style="margin:4px 0;">መጠን: <strong style="color:#fbbf24;">${p.amount.toFixed(2)} ብር</strong> •
-        <span class="${p.status === 'paid' ? 'tag-paid' : 'tag-pending'}">${p.status.toUpperCase()}</span></div>
+        <div style="margin:4px 0;"><strong style="color:#fbbf24;">${p.amount.toFixed(2)} ብር</strong> • <span class="${p.status === 'paid' ? 'tag-paid' : 'tag-pending'}">${p.status.toUpperCase()}</span></div>
         ${p.status === 'pending' ? `<button class="btn btn-green" onclick="markPaid('${p.id}')">✅ በስልኬ ከፍያለሁ</button>` : ''}
       </div>`;
     }).join('') : '<p style="font-size:12px; color:#94a3b8;">ምንም ጥያቄ የለም።</p>';
@@ -428,25 +388,15 @@
     document.getElementById('adminPaidSum').innerText = paidSum.toFixed(2);
   }
 
-  window.resetProgress = async () => {
-    if (!confirm('ዳግም ይጀመር?')) return;
-    state = { ...state, level: 1, rewardBirr: 0, adsWatched: 0, lastAdForLevel: 0 };
-    await syncPlayerDoc();
-    renderAll();
-  };
-
-  function renderAll() {
+  function renderHud() {
     document.getElementById('lvTop').innerText = state.level;
     document.getElementById('rewardTop').innerText = state.rewardBirr.toFixed(2);
     document.getElementById('walletBirr').innerText = state.rewardBirr.toFixed(2);
     document.getElementById('playerLabel').innerText = state.name || 'ተጫዋች';
-    document.getElementById('adsCountLabel').innerText = state.adsWatched;
-    document.getElementById('progressBar').style.width = ((state.level - 1) / TOTAL_LEVELS * 100) + '%';
-    renderLevel();
-    renderPayouts();
   }
 
   initFirebase();
+  buildNodes();
   if (state.name && state.phone) showScreen('gameScreen');
   else renderPayouts();
 </script>
